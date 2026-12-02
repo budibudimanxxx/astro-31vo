@@ -1539,6 +1539,7 @@
       }
     },
     "plsvPtlsv": {
+      "topicLabel": "PLSV dan PtLSV",
       "kalimatTerbukaTertutup": {
         "title": "KALIMAT TERBUKA, TERTUTUP (PERNYATAAN) DAN PENGERTIAN PERSAMAAN LINEAR SATU VARIABEL",
         "subtitle": "(Pernyataan)",
@@ -2023,9 +2024,9 @@
         "backTo": "Kembali ke Perbandingan",
         "q1": "Tinggi Gedung A adalah 120 meter dan tinggi Gedung B adalah 150 meter. Tentukan rasio tinggi Gedung B terhadap Gedung A dalam bentuk paling sederhana!",
         "q2": "Dalam sebuah keranjang buah terdapat 24 buah apel merah dan 16 buah apel hijau. Berapakah perbandingan antara jumlah apel merah terhadap total keseluruhan apel di dalam keranjang tersebut (sajikan dalam bentuk yang paling sederhana)?",
-        "q3": "Umur Ayah saat ini adalah 45 tahun, sedangkan umur Budi adalah 15 tahun. Tentukan perbandingan umur Ayah dan Budi pada 5 tahun yang lalu!",
-        "q4": "Jarak rumah Ali ke sekolah adalah 2,5 km, sedangkan jarak rumah Cici ke sekolah hanya 500 meter. Berapakah perbandingan jarak rumah Ali dan rumah Cici ke sekolah dalam bentuk paling sederhana?",
-        "q5": "Waktu yang dihabiskan Dika untuk belajar di malam hari adalah 2 jam, sedangkan waktu untuk bermain game adalah 45 menit. Tentukan rasio waktu belajar Dika terhadap waktu bermainnya!",
+        "q3": "Umur Alex saat ini adalah 45 tahun, sedangkan umur Sam adalah 15 tahun. Tentukan perbandingan umur Alex dan Sam pada 5 tahun yang lalu!",
+        "q4": "Jarak rumah Alex ke sekolah adalah 2,5 km, sedangkan jarak rumah Sam ke sekolah hanya 500 meter. Berapakah perbandingan jarak rumah Alex dan rumah Sam ke sekolah dalam bentuk paling sederhana?",
+        "q5": "Waktu yang dihabiskan Jordan untuk belajar di malam hari adalah 2 jam, sedangkan waktu untuk bermain game adalah 45 menit. Tentukan rasio waktu belajar Jordan terhadap waktu bermainnya!",
         "q6": "Sebuah botol minum besar berisi 1,5 liter air. Air tersebut dituangkan ke dalam sebuah gelas yang memiliki kapasitas 300 ml. Berapa rasio volume air di botol besar terhadap gelas tersebut?",
         "q7": {
           "pre": "Sebuah peternakan ayam petelur memiliki lahan seluas 2,5 hektar yang menampung 75.000 ekor ayam. Tentukan rasio kepadatan ayam terhadap luas lahan peternakan tersebut dalam satuan ekor/m",
@@ -2047,16 +2048,19 @@
         },
         "q11": {
           "stem": "Diketahui perbandingan tiga buah bilangan x, y, dan z adalah 2 : 3 : 5 dan nilai z − x = 15. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+          "statement": "Pernyataan",
+          "trueLabel": "Benar",
+          "falseLabel": "Salah",
           "s1": "Nilai bilangan y adalah 15.",
           "s2": "Nilai bilangan z adalah 25.",
           "s3": "Hasil penjumlahan x + y + z adalah 50."
         },
         "q12": {
-          "stem": "Perbandingan uang tabungan Rian dan Deni untuk membeli perlengkapan sekolah adalah 3 : 5. Selisih uang tabungan mereka berdua adalah Rp90.000,00. Berdasarkan informasi tersebut, pilihlah semua jawaban yang benar (jawaban bisa lebih dari satu):",
-          "opt1": "Uang tabungan Rian adalah Rp135.000,00.",
-          "opt2": "Uang tabungan Deni adalah Rp225.000,00.",
-          "opt3": "Jika Deni membayar dengan 3 lembar uang seratus ribuan, uang kembaliannya sebesar Rp65.000,00.",
-          "opt4": "Jumlah uang tabungan Rian dan Deni seluruhnya adalah Rp360.000,00."
+          "stem": "Perbandingan uang tabungan Alex dan Taylor untuk membeli perlengkapan sekolah adalah 3 : 5. Selisih uang tabungan mereka berdua adalah Rp90.000,00. Berdasarkan informasi tersebut, pilihlah semua jawaban yang benar (jawaban bisa lebih dari satu):",
+          "opt1": "Uang tabungan Alex adalah Rp135.000,00.",
+          "opt2": "Uang tabungan Taylor adalah Rp225.000,00.",
+          "opt3": "Jika Taylor membayar dengan 3 lembar uang seratus ribuan, uang kembaliannya sebesar Rp75.000,00.",
+          "opt4": "Jumlah uang tabungan Alex dan Taylor seluruhnya adalah Rp360.000,00."
         },
         "q13": {
           "stem": "Tiga jenis barang ditimbang menggunakan alat berbeda. Sepaket buku ditimbang digital menunjukkan hasil 800 gram. Kotak pensil ditimbang jarum menunjukkan angka 1 kg. Tas sekolah ditimbang seimbang terhadap beban 2 kg. Berdasarkan informasi tersebut, pilihlah semua jawaban yang benar:",
@@ -2115,9 +2119,12 @@
           "b": "b. Jumlah kelereng ketiganya"
         },
         "q9": {
-          "stem": "Perbandingan banyak kelereng Andi dan Budi adalah 2 : 3. Sementara itu, perbandingan banyak kelereng Budi dan Candra adalah 4 : 5. Diketahui selisih kelereng antara anak yang memiliki kelereng terbanyak dan tersedikit adalah 14 buah. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-          "s1": "Banyak kelereng Budi adalah 24 buah.",
-          "s2": "Perbandingan banyak kelereng Andi dan Candra adalah 8 : 15.",
+          "stem": "Perbandingan banyak kelereng Alex dan Taylor adalah 2 : 3. Sementara itu, perbandingan banyak kelereng Taylor dan Sam adalah 4 : 5. Diketahui selisih kelereng antara anak yang memiliki kelereng terbanyak dan tersedikit adalah 14 buah. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+          "statement": "Pernyataan",
+          "trueLabel": "Benar",
+          "falseLabel": "Salah",
+          "s1": "Banyak kelereng Taylor adalah 24 buah.",
+          "s2": "Perbandingan banyak kelereng Alex dan Sam adalah 8 : 15.",
           "s3": "Jumlah kelereng mereka bertiga seluruhnya adalah 70 buah."
         }
       },
@@ -2141,7 +2148,7 @@
         "q3": "Seorang peternak memiliki persediaan makanan ternak yang cukup untuk memberi makan 30 ekor sapi selama 15 hari. Jika peternak tersebut baru saja membeli 15 ekor sapi lagi, berapa hari persediaan makanan tersebut akan habis?",
         "q4": "Sebuah mesin cetak foto digital membutuhkan waktu 5 menit untuk mencetak 60 lembar foto beresolusi tinggi. Berapa menit waktu yang diperlukan mesin tersebut jika harus mencetak pesanan sebanyak 84 lembar foto?",
         "q5": "Sebuah tempat penampungan hewan (shelter) memiliki persediaan makanan (dry food) yang cukup untuk 20 ekor kucing peliharaan selama 25 hari. Berapa hari persediaan makanan tersebut akan habis jika shelter tersebut menerima tambahan penghuni sebanyak 5 ekor kucing lagi?",
-        "q6": "Adi dapat menyelesaikan suatu pekerjaan selama 4 jam. Budi dapat menyelesaikan pekerjaan yang sama dalam waktu 6 jam. Jika pekerjaan tersebut dikerjakan adi dan budi bersama sama, maka pekerjaan tersebut akan selesai dalam waktu ...",
+        "q6": "Alex dapat menyelesaikan suatu pekerjaan selama 4 jam. Taylor dapat menyelesaikan pekerjaan yang sama dalam waktu 6 jam. Jika pekerjaan tersebut dikerjakan Alex dan Taylor bersama-sama, maka pekerjaan tersebut akan selesai dalam waktu ...",
         "q7": "Mesin P dapat mengisi tangki sampai penuh dalam 2 jam, mesin Q dalam 5 jam, dan mesin R dalam 10 jam. Jika ketiga mesin dinyalakan secara bersamaan, berapa waktu yang diperlukan hingga tangki terisi penuh?",
         "q8": "Persiapan sebuah panggung festival budaya diperkirakan selesai dalam waktu 24 hari jika dikerjakan oleh 6 orang teknisi. Setelah dikerjakan selama 4 hari, pekerjaan terpaksa dihentikan selama 8 hari karena badai. Agar persiapan panggung selesai tepat waktu sesuai rencana awal, berapa banyak tambahan teknisi yang diperlukan?",
         "q9": "Sebuah pesanan seragam sekolah dapat diselesaikan oleh 4 orang penjahit dalam waktu 20 hari. Setelah mereka bekerja selama 4 hari, pasokan listrik terputus sehingga pekerjaan terhenti total selama 12 hari. Berapa banyak tambahan penjahit yang dibutuhkan agar pesanan seragam tersebut dapat diselesaikan tepat waktu?",
@@ -2276,6 +2283,9 @@
         },
         "q14": {
           "stem": "Perhatikan informasi peta pulau dengan skala 1 : 500.000 berikut! Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+          "statement": "Pernyataan",
+          "trueLabel": "Benar",
+          "falseLabel": "Salah",
           "s1": "Jika jarak Kota A ke B pada peta 12 cm, jarak sebenarnya adalah 60 km.",
           "s2": "Jika jarak Kota B ke C pada peta 20 cm, jarak sebenarnya adalah 100 km.",
           "s3": "Jika jarak sebenarnya dua kota adalah 150 km, jarak pada petanya adalah 25 cm."
@@ -2293,7 +2303,7 @@
         "q5": "Tiga mesin cetak tipe A dapat mencetak 3.000 buku dalam 5 jam. Empat mesin cetak tipe B dapat mencetak 4.800 buku dalam 6 jam. Jika perusahaan menggunakan 2 mesin tipe A dan 3 mesin tipe B secara bersamaan, berapa jam waktu yang dibutuhkan untuk mencetak 8.000 buku?",
         "q6": "Sebuah pabrik kain jika memproduksi pesanannya menggunakan 2 mesin tenun modern (kapasitas besar) akan selesai dalam waktu 12 hari, sedangkan jika dikerjakan menggunakan 4 mesin tenun tradisional (kapasitas kecil) selesai dalam waktu 18 hari. Jika pabrik tersebut mengoperasikan 3 mesin tenun modern dan 3 mesin tenun tradisional secara bersamaan, dalam waktu berapa hari pesanan kain tersebut dapat diselesaikan?",
         "q7": {
-          "stem": "Pak Hendra merencanakan pengerjaan renovasi toko yang dikerjakan oleh 12 pekerja selesai dalam waktu 30 hari. Jika Pak Hendra menginginkan renovasi tersebut selesai lebih cepat dalam waktu 20 hari, banyak pekerja tambahan yang diperlukan adalah ....",
+          "stem": "Alex merencanakan renovasi toko yang dikerjakan oleh 12 pekerja selesai dalam waktu 30 hari. Jika Alex menginginkan renovasi tersebut selesai lebih cepat dalam waktu 20 hari, banyak pekerja tambahan yang diperlukan adalah ....",
           "optA": "A. 4 orang",
           "optB": "B. 6 orang",
           "optC": "C. 18 orang",

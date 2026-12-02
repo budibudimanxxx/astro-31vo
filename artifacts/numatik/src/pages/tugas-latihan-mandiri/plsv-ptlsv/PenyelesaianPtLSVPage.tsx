@@ -296,8 +296,8 @@ const PenyelesaianPtLSVPage = () => {
             {t("practice.plsvPtlsv.penyelesaianPtLSV.title2")}
           </h1>
           <p className="text-white/40 text-xs text-center font-body mt-2">
-            {t("practice.plsvPtlsv.penyelesaianPtLSV.grade")} · PLSV & PtLSV ·{" "}
-            {t("practice.breadcrumb")}
+            {t("practice.plsvPtlsv.penyelesaianPtLSV.grade")} ·{" "}
+            {t("practice.plsvPtlsv.topicLabel")} · {t("practice.breadcrumb")}
           </p>
           <div className="flex items-center gap-2 mt-3">
             <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/50 font-body">

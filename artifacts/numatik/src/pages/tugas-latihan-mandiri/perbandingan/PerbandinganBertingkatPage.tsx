@@ -18,28 +18,27 @@ const PerbandinganBertingkatPage = () => {
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
         <BookOpen className="w-10 h-10 text-accent mx-auto mb-3" />
         <h1 className="font-display text-lg md:text-xl font-bold text-primary text-glow-cyan mb-2 text-center">
-          {t('practice.perbandingan.perbandinganBertingkat.title')}
+          {t("practice.perbandingan.perbandinganBertingkat.title")}
         </h1>
         <p className="text-white/50 text-xs text-center mb-6 font-body">
-          {t('practice.perbandingan.perbandinganBertingkat.pageSubtitle')}
+          {t("practice.perbandingan.perbandinganBertingkat.pageSubtitle")}
         </p>
 
         <div className="bg-card/80 backdrop-blur border border-border rounded-xl p-6 mb-6 animate-slide-up">
           <p className="text-yellow-400 text-sm mb-6 font-body">
-            {t('practice.perbandingan.perbandinganBertingkat.instruction')}
+            {t("practice.perbandingan.perbandinganBertingkat.instruction")}
           </p>
 
           <div className="space-y-6 text-white/90 font-body text-sm leading-relaxed">
-
             {/* Soal 1 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">1.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q1.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q1.pre")}
                 <InlineMath math="2 : 3" />
-                {t('practice.perbandingan.perbandinganBertingkat.q1.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q1.mid")}
                 <InlineMath math="3 : 5" />
-                {t('practice.perbandingan.perbandinganBertingkat.q1.post')}
+                {t("practice.perbandingan.perbandinganBertingkat.q1.post")}
               </p>
             </div>
 
@@ -47,11 +46,11 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">2.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q2.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q2.pre")}
                 <InlineMath math="2 : 5" />
-                {t('practice.perbandingan.perbandinganBertingkat.q2.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q2.mid")}
                 <InlineMath math="4 : 3" />
-                {t('practice.perbandingan.perbandinganBertingkat.q2.post')}
+                {t("practice.perbandingan.perbandinganBertingkat.q2.post")}
               </p>
             </div>
 
@@ -59,11 +58,11 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">3.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q3.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q3.pre")}
                 <InlineMath math="5 : 3" />
-                {t('practice.perbandingan.perbandinganBertingkat.q3.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q3.mid")}
                 <InlineMath math="6 : 7" />
-                {t('practice.perbandingan.perbandinganBertingkat.q3.post')}
+                {t("practice.perbandingan.perbandinganBertingkat.q3.post")}
               </p>
             </div>
 
@@ -71,11 +70,11 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">4.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q4.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q4.pre")}
                 <InlineMath math="4 : 5" />
-                {t('practice.perbandingan.perbandinganBertingkat.q4.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q4.mid")}
                 <InlineMath math="5 : 6" />
-                {t('practice.perbandingan.perbandinganBertingkat.q4.post')}
+                {t("practice.perbandingan.perbandinganBertingkat.q4.post")}
               </p>
             </div>
 
@@ -83,13 +82,15 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">5.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q5.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q5.pre")}
                 <InlineMath math="3 : 5" />
-                {t('practice.perbandingan.perbandinganBertingkat.q5.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q5.mid")}
                 <InlineMath math="2 : 3" />
-                {t('practice.perbandingan.perbandinganBertingkat.q5.intro')}
-                <br />{t('practice.perbandingan.perbandinganBertingkat.q5.a')}
-                <br />{t('practice.perbandingan.perbandinganBertingkat.q5.b')}
+                {t("practice.perbandingan.perbandinganBertingkat.q5.intro")}
+                <br />
+                {t("practice.perbandingan.perbandinganBertingkat.q5.a")}
+                <br />
+                {t("practice.perbandingan.perbandinganBertingkat.q5.b")}
               </p>
             </div>
 
@@ -97,11 +98,11 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">6.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q6.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q6.pre")}
                 <InlineMath math="3 : 4" />
-                {t('practice.perbandingan.perbandinganBertingkat.q6.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q6.mid")}
                 <InlineMath math="2 : 5" />
-                {t('practice.perbandingan.perbandinganBertingkat.q6.post')}
+                {t("practice.perbandingan.perbandinganBertingkat.q6.post")}
               </p>
             </div>
 
@@ -109,11 +110,11 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">7.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q7.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q7.pre")}
                 <InlineMath math="2 : 3" />
-                {t('practice.perbandingan.perbandinganBertingkat.q7.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q7.mid")}
                 <InlineMath math="4 : 5" />
-                {t('practice.perbandingan.perbandinganBertingkat.q7.post')}
+                {t("practice.perbandingan.perbandinganBertingkat.q7.post")}
               </p>
             </div>
 
@@ -121,13 +122,15 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">8.</span>
               <p>
-                {t('practice.perbandingan.perbandinganBertingkat.q8.pre')}
+                {t("practice.perbandingan.perbandinganBertingkat.q8.pre")}
                 <InlineMath math="5 : 7" />
-                {t('practice.perbandingan.perbandinganBertingkat.q8.mid')}
+                {t("practice.perbandingan.perbandinganBertingkat.q8.mid")}
                 <InlineMath math="3 : 4" />
-                {t('practice.perbandingan.perbandinganBertingkat.q8.intro')}
-                <br />{t('practice.perbandingan.perbandinganBertingkat.q8.a')}
-                <br />{t('practice.perbandingan.perbandinganBertingkat.q8.b')}
+                {t("practice.perbandingan.perbandinganBertingkat.q8.intro")}
+                <br />
+                {t("practice.perbandingan.perbandinganBertingkat.q8.a")}
+                <br />
+                {t("practice.perbandingan.perbandinganBertingkat.q8.b")}
               </p>
             </div>
 
@@ -135,29 +138,55 @@ const PerbandinganBertingkatPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">9.</span>
               <div className="w-full">
-                <p className="mb-3">{t('practice.perbandingan.perbandinganBertingkat.q9.stem')}</p>
+                <p className="mb-3">
+                  {t("practice.perbandingan.perbandinganBertingkat.q9.stem")}
+                </p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border-collapse">
                     <thead>
                       <tr className="border-b border-white/20">
-                        <th className="text-left pb-2 pr-6 font-semibold text-white/70">Pernyataan</th>
-                        <th className="pb-2 px-4 font-semibold text-white/70">Benar</th>
-                        <th className="pb-2 px-4 font-semibold text-white/70">Salah</th>
+                        <th className="text-left pb-2 pr-6 font-semibold text-white/70">
+                          {t(
+                            "practice.perbandingan.perbandinganBertingkat.q9.statement",
+                          )}
+                        </th>
+                        <th className="pb-2 px-4 font-semibold text-white/70">
+                          {t(
+                            "practice.perbandingan.perbandinganBertingkat.q9.trueLabel",
+                          )}
+                        </th>
+                        <th className="pb-2 px-4 font-semibold text-white/70">
+                          {t(
+                            "practice.perbandingan.perbandinganBertingkat.q9.falseLabel",
+                          )}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr className="border-b border-white/10">
-                        <td className="py-2 pr-6">{t('practice.perbandingan.perbandinganBertingkat.q9.s1')}</td>
+                        <td className="py-2 pr-6">
+                          {t(
+                            "practice.perbandingan.perbandinganBertingkat.q9.s1",
+                          )}
+                        </td>
                         <td className="py-2 px-4 text-center text-lg">☐</td>
                         <td className="py-2 px-4 text-center text-lg">☐</td>
                       </tr>
                       <tr className="border-b border-white/10">
-                        <td className="py-2 pr-6">{t('practice.perbandingan.perbandinganBertingkat.q9.s2')}</td>
+                        <td className="py-2 pr-6">
+                          {t(
+                            "practice.perbandingan.perbandinganBertingkat.q9.s2",
+                          )}
+                        </td>
                         <td className="py-2 px-4 text-center text-lg">☐</td>
                         <td className="py-2 px-4 text-center text-lg">☐</td>
                       </tr>
                       <tr>
-                        <td className="py-2 pr-6">{t('practice.perbandingan.perbandinganBertingkat.q9.s3')}</td>
+                        <td className="py-2 pr-6">
+                          {t(
+                            "practice.perbandingan.perbandinganBertingkat.q9.s3",
+                          )}
+                        </td>
                         <td className="py-2 px-4 text-center text-lg">☐</td>
                         <td className="py-2 px-4 text-center text-lg">☐</td>
                       </tr>
@@ -166,17 +195,19 @@ const PerbandinganBertingkatPage = () => {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
 
         <div className="mt-8 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/tugas-latihan-mandiri/perbandingan"); }}
+            onClick={() => {
+              playPopSound();
+              navigate("/tugas-latihan-mandiri/perbandingan");
+            }}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             <ChevronLeft className="w-4 h-4" />
-            {t('practice.perbandingan.perbandinganBertingkat.backTo')}
+            {t("practice.perbandingan.perbandinganBertingkat.backTo")}
           </button>
         </div>
       </div>

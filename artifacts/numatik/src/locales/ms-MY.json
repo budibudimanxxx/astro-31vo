@@ -987,6 +987,7 @@
       }
     },
     "plsvPtlsv": {
+      "topicLabel": "Persamaan dan Ketaksamaan Linear",
       "kalimatTerbukaTertutup": {
         "title": "AYAT TERBUKA, AYAT TERTUTUP (PERNYATAAN) DAN PENGERTIAN PERSAMAAN LINEAR SATU PEMBOLEH UBAH",
         "subtitle": "(Pernyataan)",
@@ -1054,7 +1055,7 @@
         }
       },
       "pengertianPLSV": {
-        "title1": "PENGERTIAN PLSV, KEKONGRUENAN",
+        "title1": "PERSAMAAN LINEAR SATU PEMBOLEH UBAH, IDENTITI,",
         "title2": "DAN PENYATAAN SETARA",
         "badge": "3 Soalan Esei",
         "grade": "Tingkatan 1",
@@ -1153,14 +1154,14 @@
           "hintPost": ")."
         },
         "q2": {
-          "text": "Harga sebuah <a>pembaris</a> adalah <a>RM3.000</a> lebih murah daripada sebuah <a>buku lukisan</a>. Harga 5 pembaris dan 2 buku lukisan ialah <a>RM33.000</a>.",
+          "text": "Harga sebuah <a>pembaris</a> adalah <a>$3,000</a> lebih murah daripada sebuah <a>buku lukisan</a>. Harga 5 pembaris dan 2 buku lukisan ialah <a>$33,000</a>.",
           "hintPre": "(Misalkan harga sebuah buku lukisan = ",
-          "hintPost": " rupiah)."
+          "hintPost": " dolar)."
         },
         "q3": {
-          "text": "Uang <a>Abang/Kakak</a> ialah <a>5 kali</a> uang <a>Adik</a>. Jumlah wang mereka ialah <a>RM180.000</a>.",
+          "text": "Wang <a>Abang/Kakak</a> ialah <a>5 kali</a> wang <a>Adik</a>. Jumlah wang mereka ialah <a>$180,000</a>.",
           "hintPre": "(Misalkan wang Adik = ",
-          "hintPost": " rupiah)."
+          "hintPost": " dolar)."
         },
         "q4": {
           "text": "Panjang sebuah <a>segi empat tepat</a> adalah <a>8 cm</a> lebih daripada tiga kali lebarnya. Perimeter segi empat tepat itu ialah <a>64 cm</a>.",
@@ -1173,16 +1174,16 @@
           "subB": "Tentukan ketiga-tiga nombor itu!"
         },
         "q6": {
-          "text": "Harga sebuah <a>tablet</a> ialah <a>4 kali</a> harga sebuah <a>speaker</a>. Harga 3 speaker dan 2 tablet ialah <a>RM6.600.000</a>.",
+          "text": "Harga sebuah <a>tablet</a> ialah <a>4 kali</a> harga sebuah <a>speaker</a>. Harga 3 speaker dan 2 tablet ialah <a>$6,600,000</a>.",
           "hintPre": "(Misalkan harga sebuah speaker = ",
-          "hintPost": " rupiah.)",
+          "hintPost": " dolar.)",
           "question": "Berapakah harga sebuah tablet?"
         },
         "q7": {
           "text": "Jumlah tiga integer ialah <a>84</a>. Nombor pertama ialah <a>2 kali</a> nombor kedua, dan nombor kedua adalah <a>5 lebih</a> daripada nombor ketiga. Tentukan ketiga-tiga nombor itu!"
         },
         "q8": {
-          "text": "Harga sebuah <a>penanda</a> ialah <a>RM4.000</a> lebih mahal daripada sebuah <a>pen mata bola</a>. Harga 3 penanda dan 5 pen mata bola ialah <a>RM48.000</a>. Berapakah harga 2 penanda?"
+          "text": "Harga sebuah <a>penanda</a> ialah <a>$4,000</a> lebih mahal daripada sebuah <a>pen mata bola</a>. Harga 3 penanda dan 5 pen mata bola ialah <a>$48,000</a>. Berapakah harga 2 penanda?"
         },
         "q9": {
           "text": "Sekeping papan <a>segi empat tepat</a> berukuran <a>40 cm × 25 cm</a>. Bahagian tepi papan dipotong selebar <m/> cm pada setiap sisi. Jika perimeter papan yang tersisa ialah <a>88 cm</a>, tentukan lebar potongan!"
@@ -1199,7 +1200,7 @@
           "text": "Umur <a>Rian</a> sekarang <a>25 tahun lebih muda</a> daripada umur <a>Pak Ciknya</a>. Sepuluh tahun akan datang, jumlah umur mereka ialah <a>65 tahun</a>. Berapakah umur Pak Cik dan Rian sekarang?"
         },
         "q13": {
-          "text": "Seorang peniaga mempunyai <a>24 keping</a> syiling <a>RM1.000</a> dan <a>RM2.000</a>. Nilai seluruh syiling ialah <a>RM37.000</a>. Tentukan bilangan setiap jenis syiling!"
+          "text": "Seorang peniaga mempunyai <a>24 keping</a> syiling <a>$1,000</a> dan <a>$2,000</a>. Nilai seluruh syiling ialah <a>$37,000</a>. Tentukan bilangan setiap jenis syiling!"
         }
       },
       "pengertianPtLSV": {
@@ -1375,7 +1376,7 @@
           "text": "Seorang pelari ingin menyelesaikan latihan <a>sekurang-kurangnya 40 km</a> dalam 4 hari. Hari pertama beliau berlari <a>9 km</a>, hari kedua <a>11 km</a>, dan hari ketiga <a>8 km</a>. Sekurang-kurangnya berapa km perlu beliau lari pada hari keempat?"
         },
         "q7": {
-          "text": "Harga sebuah <a>buku tulis ialah $6</a>. Andi ingin membeli beberapa buku dengan <a>$50</a> dan mahu menyimpan <a>sekurang-kurangnya $8</a>. Berapakah bilangan maksimum buku yang boleh dibeli Andi?"
+          "text": "Harga sebuah <a>buku tulis ialah $6</a>. Alex ingin membeli beberapa buku dengan <a>$50</a> dan mahu menyimpan <a>sekurang-kurangnya $8</a>. Berapakah bilangan maksimum buku yang boleh dibeli Alex?"
         },
         "q8": {
           "text": "Sebuah kedai memberi diskaun jika jumlah belanja <a>melebihi $250</a>. Hera telah memilih barangan berharga <a>$95</a> dan <a>$72</a>. Berapakah jumlah minimum tambahan yang perlu dibelanjakan Hera untuk mendapat diskaun?"
@@ -1384,7 +1385,7 @@
           "text": "Umur seorang ibu sekarang ialah <a>45 tahun</a>. Anak perempuannya berumur <a>15 tahun</a>. Berapa tahun lagi umur anak itu akan <a>melebihi separuh</a> umur ibunya?"
         },
         "q10": {
-          "text": "Rini membeli <a>3 buku tulis</a> pada harga $8 setiap satu dan beberapa <a>pensel</a> pada harga $3.50 setiap satu. Beliau hanya mempunyai <a>$50</a>. Berapakah bilangan maksimum pensel yang boleh dibeli Rini?"
+          "text": "Riley membeli <a>3 buku tulis</a> pada harga $8 setiap satu dan beberapa <a>pensel</a> pada harga $3.50 setiap satu. Beliau hanya mempunyai <a>$50</a>. Berapakah bilangan maksimum pensel yang boleh dibeli Riley?"
         },
         "q11": {
           "text": "Sebuah <a>segi empat tepat</a> mempunyai panjang <m1/> cm dan lebar <m2/> cm. Kelilingnya tidak melebihi <a>64 cm</a>.",
@@ -1392,7 +1393,7 @@
           "subB": "Tentukan luas maksimum segi empat tepat itu!"
         },
         "q12": {
-          "text": "Umur ayah <a>Bagas</a> ialah <a>5 kali</a> umur <a>Rio</a>. Jumlah umur Bagas dan Rio <a>kurang daripada 180 tahun</a>."
+          "text": "Ayah membeli <a>5 kartrij pencetak</a> dan <a>3 rim kertas</a>. Harga satu kartrij pencetak ialah <a>$6</a> lebih mahal daripada harga satu rim kertas. Jika jumlah bayaran Ayah <a>tidak melebihi $246</a>, tentukan harga satu rim kertas yang mungkin!"
         },
         "q15": {
           "text": "Jumlah tiga nombor berturut-turut yang merupakan <a>gandaan tiga</a> <a>tidak melebihi 81</a>.",
@@ -1421,14 +1422,14 @@
           "hintPost": " dolar)."
         },
         "q14": {
-          "text": "Jumlah keuntungan Toko P dan Toko Q tidak kurang daripada <a>$160</a>. Keuntungan Toko P lebih $20 daripada tiga kali keuntungan Toko Q.",
-          "hintPre": "(Misalkan keuntungan Toko Q = ",
+          "text": "Wang <a>Alex</a> ialah <a>5 kali</a> wang <a>Sam</a>. Jumlah wang mereka <a>kurang daripada $180</a>.",
+          "hintPre": "(Andaikan wang Sam = ",
           "hintPost": " dolar)."
         },
         "q16": {
-          "text": "Panjang sebuah segi empat tepat melebihi <a>5 cm</a> daripada dua kali lebarnya. Kelilingnya tidak melebihi <a>46 cm</a>.",
-          "hintPre": "(Misalkan lebar = ",
-          "hintPost": " cm)."
+          "text": "Keuntungan <a>Kedai P</a> melebihi <a>$20</a> daripada tiga kali keuntungan <a>Kedai Q</a>. Jumlah keuntungan kedua-dua kedai tidak kurang daripada <a>$160</a>.",
+          "hintPre": "(Andaikan keuntungan Kedai Q = ",
+          "hintPost": " dolar)."
         },
         "q18": {
           "text": "Sebuah persegi mempunyai sisi <m/> cm.",
@@ -1750,6 +1751,323 @@
           "optB": "B. $269,000.00",
           "optC": "C. $260,000.00",
           "optD": "D. $209,000.00"
+        }
+      }
+    },
+    "perbandingan": {
+      "perbandinganUmum": {
+        "title": "NISBAH AM, UNIT PEMBANDING DAN NOTASI NISBAH",
+        "pageSubtitle": "Tingkatan 1 · Nisbah · LATIHAN KENDIRI",
+        "instruction": "Selesaikan soalan berikut dengan menunjukkan langkah kerja",
+        "backTo": "Kembali ke Nisbah",
+        "q1": "Bangunan A mempunyai ketinggian 120 meter dan Bangunan B mempunyai ketinggian 150 meter. Cari nisbah ketinggian Bangunan B kepada Bangunan A dalam bentuk termudah!",
+        "q2": "Dalam sebuah bakul buah terdapat 24 epal merah dan 16 epal hijau. Apakah nisbah epal merah kepada jumlah semua epal dalam bakul itu dalam bentuk termudah?",
+        "q3": "Alex berumur 45 tahun dan Sam berumur 15 tahun. Cari nisbah umur Alex kepada umur Sam lima tahun dahulu!",
+        "q4": "Jarak rumah Alex ke sekolah ialah 2.5 km, manakala jarak rumah Sam ke sekolah ialah 500 meter. Apakah nisbah jarak rumah Alex dan rumah Sam ke sekolah dalam bentuk termudah?",
+        "q5": "Jordan menghabiskan 2 jam untuk belajar pada waktu malam dan 45 minit untuk bermain permainan. Cari nisbah masa belajar Jordan kepada masa bermainnya!",
+        "q6": "Sebiji botol air besar mengandungi 1.5 liter air. Air itu dituangkan ke dalam gelas berkapasiti 300 ml. Berapakah nisbah isi padu air dalam botol besar kepada gelas itu?",
+        "q7": {
+          "pre": "Sebidang ladang ayam mempunyai keluasan 2.5 hektar dan menempatkan 75,000 ekor ayam. Tentukan nisbah kepadatan ayam kepada keluasan ladang dalam unit ekor/m",
+          "mid": ". (Nota: 1 hektar = 10,000 m",
+          "end": ")"
+        },
+        "q8": {
+          "pre": "Nisbah panjang kepada lebar sebuah segi empat tepat ialah ",
+          "post": ". Jika perimeter segi empat tepat itu ialah 96 cm, cari luas segi empat tepat itu!"
+        },
+        "q9": {
+          "pre": "Nisbah panjang, lebar dan tinggi sebuah kuboid ialah ",
+          "mid": ". Jika isi padu kuboid itu ialah 192 cm",
+          "end": ", cari luas permukaan kuboid itu."
+        },
+        "q10": {
+          "pre": "Hasil tuaian mangga, oren dan epal di sebuah kebun mempunyai nisbah ",
+          "post": ". Jika beza berat tuaian epal dan mangga ialah 450 kg, cari jumlah berat tuaian ketiga-tiga buah itu!"
+        },
+        "q11": {
+          "stem": "Diberi nisbah tiga nombor x, y dan z ialah 2 : 3 : 5 dan z − x = 15. Berdasarkan maklumat itu, tentukan sama ada setiap pernyataan berikut benar atau salah!",
+          "statement": "Pernyataan",
+          "trueLabel": "Benar",
+          "falseLabel": "Salah",
+          "s1": "Nilai y ialah 15.",
+          "s2": "Nilai z ialah 25.",
+          "s3": "Hasil tambah x + y + z ialah 50."
+        },
+        "q12": {
+          "stem": "Tabungan Alex dan Taylor untuk membeli kelengkapan sekolah adalah dalam nisbah 3 : 5. Beza tabungan mereka ialah $90,000. Berdasarkan maklumat itu, pilih semua jawapan yang betul (boleh lebih daripada satu):",
+          "opt1": "Tabungan Alex ialah $135,000.",
+          "opt2": "Tabungan Taylor ialah $225,000.",
+          "opt3": "Jika Taylor membayar dengan tiga keping wang $100,000, baki wangnya ialah $75,000.",
+          "opt4": "Jumlah tabungan Alex dan Taylor ialah $360,000."
+        },
+        "q13": {
+          "stem": "Tiga jenis barang ditimbang menggunakan alat yang berbeza. Sepaket buku ditimbang pada penimbang digital menunjukkan 800 gram. Kotak pensel ditimbang pada penimbang jarum menunjukkan 1 kg. Beg sekolah seimbang dengan beban 2 kg. Berdasarkan maklumat itu, pilih semua jawapan yang betul:",
+          "opt1": "Nisbah berat buku kepada kotak pensel ialah 4 : 5.",
+          "opt2": "Nisbah berat buku kepada beg sekolah ialah 2 : 5.",
+          "opt3": "Berat ketiga-tiga jenis barang itu mengikut urutan ialah dalam nisbah 4 : 5 : 10."
+        }
+      }
+    },
+    "perbandingan": {
+      "perbandinganBertingkat": {
+        "title": "NISBAH BERTINGKAT",
+        "pageSubtitle": "Tingkatan 1 · Nisbah · LATIHAN KENDIRI",
+        "instruction": "Selesaikan soalan berikut dengan menunjukkan langkah kerja",
+        "backTo": "Kembali ke Nisbah",
+        "q1": {
+          "pre": "Nisbah wang Alex kepada Taylor ialah ",
+          "mid": ", manakala nisbah wang Taylor kepada Sam ialah ",
+          "post": ". Jika jumlah wang mereka ialah $200,000, tentukan wang setiap orang!"
+        },
+        "q2": {
+          "pre": "Nisbah bola merah kepada bola biru ialah ",
+          "mid": ", dan nisbah bola biru kepada bola hijau ialah ",
+          "post": ". Jika beza antara bola merah dan bola hijau ialah 14 biji, tentukan bilangan bola biru!"
+        },
+        "q3": {
+          "pre": "Tabungan Alex : tabungan Taylor = ",
+          "mid": " dan tabungan Taylor : tabungan Sam = ",
+          "post": ". Jika tabungan Alex ialah $30,000, berapakah tabungan Sam?"
+        },
+        "q4": {
+          "pre": "Nisbah tinggi Alex kepada Taylor ialah ",
+          "mid": " dan tinggi Taylor kepada Sam ialah ",
+          "post": ". Jika jumlah tinggi Alex dan Sam ialah 150 cm, tentukan tinggi Taylor!"
+        },
+        "q5": {
+          "pre": "Nisbah markah peperiksaan Alex : Taylor = ",
+          "mid": " dan Taylor : Sam = ",
+          "intro": ". Diberi jumlah markah mereka ialah 310, tentukan:",
+          "a": "a. Markah setiap orang",
+          "b": "b. Beza markah Sam dan Alex"
+        },
+        "q6": {
+          "pre": "Modal perniagaan Alex : Taylor = ",
+          "mid": " dan Taylor : Sam = ",
+          "post": ". Jika beza antara modal Alex dan Sam ialah $49,000, tentukan jumlah modal ketiga-tiga mereka!"
+        },
+        "q7": {
+          "pre": "Panjang tiga batang kayu A, B dan C adalah dalam nisbah berikut: A : B = ",
+          "mid": " dan B : C = ",
+          "post": ". Jika jumlah panjang ketiga-tiga kayu itu ialah 70 cm, tentukan panjang kayu A dan C."
+        },
+        "q8": {
+          "pre": "Nisbah guli milik Alex : Taylor = ",
+          "mid": " dan Taylor : Sam = ",
+          "intro": ". Jika Taylor mempunyai 21 biji guli, tentukan:",
+          "a": "a. Bilangan guli Alex dan Sam",
+          "b": "b. Jumlah guli ketiga-tiga mereka"
+        },
+        "q9": {
+          "stem": "Nisbah guli Alex kepada Taylor ialah 2 : 3, manakala nisbah guli Taylor kepada Sam ialah 4 : 5. Beza antara bilangan guli terbanyak dan tersedikit ialah 14 biji. Berdasarkan maklumat itu, tentukan sama ada setiap pernyataan berikut benar atau salah!",
+          "statement": "Pernyataan",
+          "trueLabel": "Benar",
+          "falseLabel": "Salah",
+          "s1": "Taylor mempunyai 24 biji guli.",
+          "s2": "Nisbah guli Alex kepada Sam ialah 8 : 15.",
+          "s3": "Jumlah guli ketiga-tiga mereka ialah 70 biji."
+        }
+      }
+    },
+    "perbandingan": {
+      "perbandinganSenilai": {
+        "title": "NISBAH SENILAI DAN BERBALIK NILAI",
+        "pageSubtitle": "Tingkatan 1 · Nisbah · LATIHAN KENDIRI",
+        "instruction": "Selesaikan soalan berikut dengan menunjukkan langkah kerja",
+        "backTo": "Kembali ke Nisbah",
+        "q1": {
+          "intro": "Antara pernyataan berikut, tentukan yang manakah nisbah senilai, nisbah berbalik nilai atau bukan kedua-duanya!",
+          "a": "Kelajuan purata kereta dengan masa perjalanan untuk sampai ke destinasi.",
+          "b": "Bilangan hidangan resipi kek dengan jumlah gram tepung yang diperlukan.",
+          "c": "Umur seseorang dengan saiz kasut yang dipakai.",
+          "d": "Jarak perjalanan teksi dengan jumlah tambang yang perlu dibayar.",
+          "e": "Bilangan halaman novel dengan masa untuk membaca dari awal hingga tamat.",
+          "f": "Bilangan pam air yang dihidupkan dengan masa untuk mengosongkan kolam renang.",
+          "g": "Bilangan adik-beradik seorang murid dengan markah Matematiknya.",
+          "h": "Kadar aliran air dari pili dengan isi padu air dalam baldi dalam tempoh tertentu."
+        },
+        "q2": "Sebiji kereta memerlukan 4 liter petrol untuk bergerak sejauh 60 km. Jika kereta itu diisi 10 liter petrol, tentukan jarak maksimum yang boleh dilalui!",
+        "q3": "Seorang petani mempunyai bekalan makanan ternakan yang mencukupi untuk 30 ekor lembu selama 15 hari. Jika membeli 15 ekor lembu lagi, berapa harikah bekalan makanan itu akan habis?",
+        "q4": "Sebiji mesin cetak foto digital memerlukan 5 minit untuk mencetak 60 keping foto resolusi tinggi. Berapa minit diperlukan untuk mencetak 84 keping foto?",
+        "q5": "Sebuah pusat perlindungan haiwan mempunyai bekalan makanan kering untuk 20 ekor kucing selama 25 hari. Berapa harikah bekalan itu akan habis jika 5 ekor kucing lagi diterima?",
+        "q6": "Alex dapat menyiapkan suatu kerja dalam 4 jam. Taylor dapat menyiapkan kerja yang sama dalam 6 jam. Jika kedua-duanya bekerja bersama, berapa lamakah kerja itu akan selesai?",
+        "q7": "Mesin P mengisi tangki dalam 2 jam, mesin Q dalam 5 jam dan mesin R dalam 10 jam. Jika ketiga-tiga mesin dihidupkan serentak, berapa lamakah tangki akan penuh?",
+        "q8": "Persediaan pentas festival budaya dijangka selesai dalam 24 hari oleh 6 orang juruteknik. Selepas 4 hari, kerja dihentikan selama 8 hari akibat ribut. Berapa orang juruteknik tambahan diperlukan supaya pentas siap mengikut jadual asal?",
+        "q9": "Pesanan pakaian seragam boleh disiapkan oleh 4 orang tukang jahit dalam 20 hari. Selepas bekerja 4 hari, bekalan elektrik terputus dan kerja berhenti 12 hari. Berapa orang tukang jahit tambahan diperlukan untuk menyiapkan pesanan tepat pada masa?",
+        "q10": "Pesanan katering perkahwinan boleh disiapkan oleh 3 orang chef dalam 10 hari atau 8 orang pembantu dapur dalam 9 hari. Jika 5 orang chef dan 6 orang pembantu bekerja bersama, berapa hari pesanan itu akan selesai?",
+        "q11": {
+          "stem": "Sebuah kenderaan memerlukan 20 liter petrol untuk bergerak 300 km. Jika tangki diisi 32 liter petrol, jarak maksimum yang boleh ditempuh ialah ....",
+          "optA": "A. 420 km",
+          "optB": "B. 450 km",
+          "optC": "C. 480 km",
+          "optD": "D. 520 km"
+        },
+        "q12": {
+          "stem": "Seorang tukang kebun membeli 30 kg baja dalam 6 beg. Apakah kadar perubahan yang betul antara berat baja dengan bilangan beg?",
+          "optA": "A. 10 kg / 3 beg",
+          "optB": "B. 15 kg / 2 beg",
+          "optC": "C. 5 kg / 1 beg",
+          "optD": "D. 20 kg / 4 beg"
+        },
+        "q13": {
+          "stem": "Seorang perenang menempuh 200 meter dalam 20 saat. Apakah kadar laju unit perenang itu?",
+          "optA": "A. 8 m/saat",
+          "optB": "B. 10 m/saat",
+          "optC": "C. 12 m/saat",
+          "optD": "D. 15 m/saat"
+        },
+        "q14": {
+          "stem": "Untuk membuat 15 hidangan diperlukan 6 kg beras. Jika restoran mempunyai 10 kg beras dan menggunakan kesemuanya, berapa hidangan boleh dibuat?",
+          "optA": "A. 20 hidangan",
+          "optB": "B. 25 hidangan",
+          "optC": "C. 30 hidangan",
+          "optD": "D. 35 hidangan"
+        }
+      }
+    },
+    "perbandingan": {
+      "perbandinganSkala": {
+        "title": "SKALA",
+        "pageSubtitle": "Tingkatan 1 · Nisbah · LATIHAN KENDIRI",
+        "instruction": "Selesaikan soalan berikut dengan menunjukkan langkah kerja",
+        "backTo": "Kembali ke Nisbah",
+        "q1": {
+          "stem": "Apakah maksud skala peta 1 : 500,000?",
+          "optA": "A. 1 cm pada peta mewakili 500,000 cm jarak sebenar.",
+          "optB": "B. 1 cm pada peta mewakili 500,000 km jarak sebenar.",
+          "optC": "C. 1 km pada peta mewakili 500,000 cm jarak sebenar.",
+          "optD": "D. 500,000 cm pada peta mewakili 1 cm jarak sebenar."
+        },
+        "q2": {
+          "stem": "Peta kawasan X berskala 1 : 50,000 dan peta kawasan Y berskala 1 : 250,000. Pernyataan yang betul ialah...",
+          "optA": "A. Peta X menunjukkan kawasan lebih luas dengan butiran lebih sedikit daripada peta Y.",
+          "optB": "B. 1 sentimeter pada peta X mewakili jarak sebenar lebih jauh daripada peta Y.",
+          "optC": "C. Kedua-dua peta mempunyai tahap perincian yang sama.",
+          "optD": "D. Peta X lebih terperinci daripada peta Y untuk saiz kertas yang sama."
+        },
+        "q3": {
+          "stem": "Jarak dua bandar pada peta ialah 20 cm. Jika skala peta 1 : 600,000, jarak sebenar kedua-dua bandar ialah...",
+          "optA": "A. 1,200 km",
+          "optB": "B. 120 km",
+          "optC": "C. 30 km",
+          "optD": "D. 12 km"
+        },
+        "q4": {
+          "stem": "Jarak sebenar bandar A dan bandar B ialah 120 km. Jika jarak pada peta 6 cm, apakah skala peta itu?",
+          "optA": "A. 1 : 2,000,000",
+          "optB": "B. 1 : 200,000",
+          "optC": "C. 1 : 20,000,000",
+          "optD": "D. 1 : 720,000"
+        },
+        "q5": {
+          "stem": "Sebidang kebun pada pelan berukuran 12 cm × 15 cm. Jika ukuran sebenar kebun ialah 50 m × 40 m, skala yang digunakan ialah....",
+          "optA": "A. 3 : 100",
+          "optB": "B. 3 : 800",
+          "optC": "C. 3 : 1,250",
+          "optD": "D. 3 : 1,000"
+        },
+        "q6": {
+          "stem": "Jarak sebenar antara dua bangunan ialah 4.5 km. Jika digambar pada pelan berskala 1 : 15,000, jarak pada pelan ialah...",
+          "optA": "A. 3 cm",
+          "optB": "B. 30 cm",
+          "optC": "C. 300 cm",
+          "optD": "D. 0.3 cm"
+        },
+        "q7": {
+          "stemIntro": "Perhatikan pelan rumah berikut!",
+          "imgAlt": "Pelan rumah",
+          "stem": "Jika skala pelan rumah ialah 1 : 200, luas sebenar bangunan rumah ialah ...",
+          "optA": "A. 252 m",
+          "optB": "B. 342 m",
+          "optC": "C. 352 m",
+          "optD": "D. 368 m"
+        },
+        "q8": {
+          "stemPre": "Pelan sebuah bangunan berskala 1 : 300. Jika luas pelan ialah 125 cm",
+          "stemPost": ", luas sebenar bangunan ialah ...",
+          "optA": "A. 375 m",
+          "optB": "B. 1,125 m",
+          "optC": "C. 3,750 m",
+          "optD": "D. 11,250 m"
+        },
+        "q9": {
+          "stem": "Jarak dua bandar pada peta berskala 1 : 1,200,000 ialah 5 cm. Alex bergerak dari bandar A ke B dengan motosikal pada kelajuan purata 40 km/j. Jika bertolak pada 07:15 dan berehat 30 minit, pukul berapakah dia tiba?",
+          "optA": "A. 09:45",
+          "optB": "B. 08:45",
+          "optC": "C. 09:15",
+          "optD": "D. 10:15"
+        },
+        "q10": {
+          "stem": "Sebuah syarikat hartanah membuat model apartmen berskala 1 : 100. Jika kolam renang pada model memuat 2 liter air apabila penuh, apakah kapasiti sebenar kolam itu?",
+          "optA": "A. 2,000 liter",
+          "optB": "B. 20,000 liter",
+          "optC": "C. 200 liter",
+          "optD": "D. 2,000,000 liter"
+        },
+        "q11": {
+          "stem": "Sebuah monumen difoto pada skala pengecilan 1/50. Jika tinggi sebenar monumen ialah 15 m, berapakah tinggi monumen dalam foto?",
+          "optA": "A. 10 cm",
+          "optB": "B. 15 cm",
+          "optC": "C. 25 cm",
+          "optD": "D. 30 cm"
+        },
+        "q12": {
+          "stem": "Peta kawasan berskala 1 : 600,000. Alex menunggang motosikal dari bandar P ke bandar Q pada kelajuan purata 50 km/j selama 3 jam. Berapakah jarak kedua-dua bandar pada peta?",
+          "optA": "A. 15 cm",
+          "optB": "B. 20 cm",
+          "optC": "C. 25 cm",
+          "optD": "D. 30 cm"
+        },
+        "q13": {
+          "stem": "Seorang arkitek membuat pelan dewan dan tempat letak kereta pada kertas 40 cm × 25 cm. Panjang dan lebar kawasan dewan sebenar ialah 16 m dan 10 m. Pilih semua skala yang mungkin digunakan:",
+          "opt1": "1 : 30",
+          "opt2": "1 : 40",
+          "opt3": "1 : 50",
+          "opt4": "1 : 60"
+        },
+        "q14": {
+          "stem": "Lihat peta pulau berskala 1 : 500,000. Tentukan sama ada setiap pernyataan berikut benar atau salah!",
+          "statement": "Pernyataan",
+          "trueLabel": "Benar",
+          "falseLabel": "Salah",
+          "s1": "Jika jarak Bandar A ke B pada peta 12 cm, jarak sebenar ialah 60 km.",
+          "s2": "Jika jarak Bandar B ke C pada peta 20 cm, jarak sebenar ialah 100 km.",
+          "s3": "Jika jarak sebenar dua bandar ialah 150 km, jarak pada peta ialah 25 cm."
+        }
+      }
+    },
+    "perbandingan": {
+      "perbandinganCampuran": {
+        "title": "NISBAH CAMPURAN",
+        "pageSubtitle": "Tingkatan 1 · Nisbah · LATIHAN KENDIRI",
+        "instruction": "Selesaikan soalan berikut dengan menunjukkan langkah kerja",
+        "backTo": "Kembali ke Nisbah",
+        "q1": "Tujuh ekor kambing menghabiskan rumput seluas 7 kali padang bola dalam 7 hari. Berapa hari diperlukan oleh 3 ekor kambing untuk menghabiskan rumput seluas 3 kali padang bola?",
+        "q2": "Jika 4 orang tukang kayu membuat 12 kerusi dalam 3 hari, berapa hari diperlukan oleh 6 orang tukang kayu untuk membuat 24 kerusi?",
+        "q3": "Sebuah syarikat pembinaan menggunakan 12 pekerja untuk menyelesaikan 2 unit rumah dalam 30 hari. Jika syarikat mahu menyelesaikan 3 unit rumah serupa dalam 24 hari, berapa pekerja diperlukan?",
+        "q4": "Seorang penternak mempunyai 40 ekor lembu yang menghabiskan 60 guni makanan dalam 15 hari. Jika 10 ekor lembu dijual, tinggal 30 ekor, dan hanya 45 guni makanan ada, berapa lama bekalan makanan itu akan habis?",
+        "q5": "Tiga mesin cetak jenis A mencetak 3,000 buku dalam 5 jam. Empat mesin jenis B mencetak 4,800 buku dalam 6 jam. Jika 2 mesin jenis A dan 3 mesin jenis B digunakan serentak, berapa jam diperlukan untuk mencetak 8,000 buku?",
+        "q6": "Sebuah kilang kain menyelesaikan pesanan dalam 12 hari menggunakan 2 mesin tenun moden, atau dalam 18 hari menggunakan 4 mesin tenun tradisional. Jika 3 mesin moden dan 3 mesin tradisional digunakan serentak, berapa hari pesanan itu selesai?",
+        "q7": {
+          "stem": "Alex merancang kerja pengubahsuaian kedai yang boleh disiapkan oleh 12 pekerja dalam 30 hari. Jika Alex mahu kerja itu selesai dalam 20 hari, berapa orang pekerja tambahan diperlukan?",
+          "optA": "A. 4 orang",
+          "optB": "B. 6 orang",
+          "optC": "C. 18 orang",
+          "optD": "D. 24 orang"
+        },
+        "q8": {
+          "stem": "Bekalan makanan ternakan cukup untuk 40 ekor lembu selama 18 hari. Jika penternak menambah 5 ekor lembu, berapa hari bekalan itu akan habis?",
+          "optA": "A. 12 hari",
+          "optB": "B. 14 hari",
+          "optC": "C. 16 hari",
+          "optD": "D. 20 hari"
+        },
+        "q9": {
+          "stem": "Seorang kontraktor menjangka jambatan siap dalam 40 hari dengan 15 pekerja. Selepas 10 hari, kerja berhenti 6 hari akibat cuaca buruk. Berapa pekerja tambahan diperlukan untuk siap mengikut jadual asal?",
+          "optA": "A. 3 orang",
+          "optB": "B. 4 orang",
+          "optC": "C. 5 orang",
+          "optD": "D. 6 orang"
         }
       }
     },

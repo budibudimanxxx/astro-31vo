@@ -16,64 +16,74 @@ const PerbandinganCampuranPage = () => {
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
         <BookOpen className="w-10 h-10 text-accent mx-auto mb-3" />
         <h1 className="font-display text-lg md:text-xl font-bold text-primary text-glow-cyan mb-2 text-center">
-          {t('practice.perbandingan.perbandinganCampuran.title')}
+          {t("practice.perbandingan.perbandinganCampuran.title")}
         </h1>
         <p className="text-white/50 text-xs text-center mb-6 font-body">
-          {t('practice.perbandingan.perbandinganCampuran.pageSubtitle')}
+          {t("practice.perbandingan.perbandinganCampuran.pageSubtitle")}
         </p>
 
         <div className="bg-card/80 backdrop-blur border border-border rounded-xl p-6 mb-6 animate-slide-up">
           <p className="text-yellow-400 text-sm mb-6 font-body">
-            {t('practice.perbandingan.perbandinganCampuran.instruction')}
+            {t("practice.perbandingan.perbandinganCampuran.instruction")}
           </p>
 
           <div className="space-y-6 text-white/90 font-body text-sm leading-relaxed">
             {/* Soal 1 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">1.</span>
-              <p>{t('practice.perbandingan.perbandinganCampuran.q1')}</p>
+              <p>{t("practice.perbandingan.perbandinganCampuran.q1")}</p>
             </div>
 
             {/* Soal 2 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">2.</span>
-              <p>{t('practice.perbandingan.perbandinganCampuran.q2')}</p>
+              <p>{t("practice.perbandingan.perbandinganCampuran.q2")}</p>
             </div>
 
             {/* Soal 3 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">3.</span>
-              <p>{t('practice.perbandingan.perbandinganCampuran.q3')}</p>
+              <p>{t("practice.perbandingan.perbandinganCampuran.q3")}</p>
             </div>
 
             {/* Soal 4 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">4.</span>
-              <p>{t('practice.perbandingan.perbandinganCampuran.q4')}</p>
+              <p>{t("practice.perbandingan.perbandinganCampuran.q4")}</p>
             </div>
 
             {/* Soal 5 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">5.</span>
-              <p>{t('practice.perbandingan.perbandinganCampuran.q5')}</p>
+              <p>{t("practice.perbandingan.perbandinganCampuran.q5")}</p>
             </div>
 
             {/* Soal 6 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">6.</span>
-              <p>{t('practice.perbandingan.perbandinganCampuran.q6')}</p>
+              <p>{t("practice.perbandingan.perbandinganCampuran.q6")}</p>
             </div>
 
             {/* Soal 7 */}
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">7.</span>
               <div>
-                <p className="mb-3">{t('practice.perbandingan.perbandinganCampuran.q7.stem')}</p>
+                <p className="mb-3">
+                  {t("practice.perbandingan.perbandinganCampuran.q7.stem")}
+                </p>
                 <div className="space-y-1 ml-4">
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q7.optA')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q7.optB')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q7.optC')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q7.optD')}</p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q7.optA")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q7.optB")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q7.optC")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q7.optD")}
+                  </p>
                 </div>
               </div>
             </div>
@@ -82,12 +92,22 @@ const PerbandinganCampuranPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">8.</span>
               <div>
-                <p className="mb-3">{t('practice.perbandingan.perbandinganCampuran.q8.stem')}</p>
+                <p className="mb-3">
+                  {t("practice.perbandingan.perbandinganCampuran.q8.stem")}
+                </p>
                 <div className="space-y-1 ml-4">
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q8.optA')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q8.optB')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q8.optC')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q8.optD')}</p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q8.optA")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q8.optB")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q8.optC")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q8.optD")}
+                  </p>
                 </div>
               </div>
             </div>
@@ -96,12 +116,22 @@ const PerbandinganCampuranPage = () => {
             <div className="border-l-2 border-accent/50 pl-4 flex gap-3">
               <span className="font-semibold text-accent shrink-0">9.</span>
               <div>
-                <p className="mb-3">{t('practice.perbandingan.perbandinganCampuran.q9.stem')}</p>
+                <p className="mb-3">
+                  {t("practice.perbandingan.perbandinganCampuran.q9.stem")}
+                </p>
                 <div className="space-y-1 ml-4">
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q9.optA')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q9.optB')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q9.optC')}</p>
-                  <p>{t('practice.perbandingan.perbandinganCampuran.q9.optD')}</p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q9.optA")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q9.optB")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q9.optC")}
+                  </p>
+                  <p>
+                    {t("practice.perbandingan.perbandinganCampuran.q9.optD")}
+                  </p>
                 </div>
               </div>
             </div>
@@ -110,11 +140,14 @@ const PerbandinganCampuranPage = () => {
 
         <div className="mt-8 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/tugas-latihan-mandiri/perbandingan"); }}
+            onClick={() => {
+              playPopSound();
+              navigate("/tugas-latihan-mandiri/perbandingan");
+            }}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
             <ChevronLeft className="w-4 h-4" />
-            {t('practice.perbandingan.perbandinganCampuran.backTo')}
+            {t("practice.perbandingan.perbandinganCampuran.backTo")}
           </button>
         </div>
       </div>

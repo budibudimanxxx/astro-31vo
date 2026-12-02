@@ -1535,6 +1535,7 @@
       }
     },
     "plsvPtlsv": {
+      "topicLabel": "一次方程式と一次不等式",
       "kalimatTerbukaTertutup": {
         "title": "開文・閉文（命題）と一元一次方程式の定義",
         "subtitle": "（命題）",
@@ -1602,7 +1603,7 @@
         }
       },
       "pengertianPLSV": {
-        "title1": "一次方程式の定義、恒等式、",
+        "title1": "一元一次方程式と恒等式、",
         "title2": "そして同値方程式",
         "badge": "記述問題 3問",
         "grade": "中学1年",
@@ -1701,14 +1702,14 @@
           "hintPost": "とします。）"
         },
         "q2": {
-          "text": "<a>定規</a>1本の値段は<a>スケッチブック</a>1冊より<a>3,000ルピア</a>安い。定���5本とスケッチブック2冊の合計金額は<a>33,000ルピア</a>です。",
+          "text": "<a>定規</a>1本の値段は<a>スケッチブック</a>1冊より<a>$3,000</a>安い。定規5本とスケッチブック2冊の合計金額は<a>$33,000</a>です。",
           "hintPre": "（スケッチブック1冊の値段を",
-          "hintPost": "ルピアとします。）"
+          "hintPost": " ドルとします。）"
         },
         "q3": {
-          "text": "<a>お兄さん（姉）</a>のお金は<a>弟（妹）</a>の<a>5倍</a>です。二人の合計金額は<a>180,000ルピア</a>です。",
+          "text": "<a>お兄さん（姉）</a>のお金は<a>弟（妹）</a>の<a>5倍</a>です。二人の合計金額は<a>$180,000</a>です。",
           "hintPre": "（弟（妹）のお金を",
-          "hintPost": "ルピアとします。）"
+          "hintPost": " ドルとします。）"
         },
         "q4": {
           "text": "<a>長方形</a>の縦の長さは横の3倍より<a>8 cm</a>長い。この長方形の周囲は<a>64 cm</a>です。",
@@ -1721,16 +1722,16 @@
           "subB": "3つの数をそれぞれ求めなさい！"
         },
         "q6": {
-          "text": "<a>タブレット</a>1台の値段は<a>スピーカー</a>1台の<a>4倍</a>です。スピーカー3台とタブレット2台の合計は<a>6,600,000ルピア</a>です。",
+          "text": "<a>タブレット</a>1台の値段は<a>スピーカー</a>1台の<a>4倍</a>です。スピーカー3台とタブレット2台の合計は<a>$6,600,000</a>です。",
           "hintPre": "（スピーカー1台の値段を",
-          "hintPost": "ルピアとします。）",
+          "hintPost": " ドルとします。）",
           "question": "タブレット1台の値段はいくらですか？"
         },
         "q7": {
           "text": "3つの整数の和は<a>84</a>です。第1の数は第2の数の<a>2倍</a>で、第2の数は第3の数より<a>5大きい</a>。3つの数をそれぞれ求めなさい！"
         },
         "q8": {
-          "text": "<a>マーカー</a>1本は<a>ボールペン</a>1本より<a>4,000ルピア</a>高い。マーカー3本とボールペン5本の合計は<a>48,000ルピア</a>です。マーカー2本の値段はいくらですか？"
+          "text": "<a>マーカー</a>1本は<a>ボールペン</a>1本より<a>$4,000</a>高い。マーカー3本とボールペン5本の合計は<a>$48,000</a>です。マーカー2本の値段はいくらですか？"
         },
         "q9": {
           "text": "<a>40 cm × 25 cm</a>の<a>長方形</a>の板の各辺から幅<m/>cmを切り取ります。切り取り後の板の周囲が<a>88 cm</a>のとき、切り取り幅を求めなさい！"
@@ -1747,7 +1748,7 @@
           "text": "<a>リアン</a>の現在の年齢は<a>叔父</a>より<a>25歳若い</a>。10年後、二人の年齢の合計は<a>65歳</a>になります。現在の叔父とリアンの年齢をそれぞれ求めなさい。"
         },
         "q13": {
-          "text": "ある商人が<a>Rp1,000</a>と<a>Rp2,000</a>のコインを合わせて<a>24枚</a>持っています。コインの合計金額は<a>Rp37,000</a>です。それぞれのコインの枚数を求めなさい！"
+          "text": "ある商人が<a>$1,000</a>と<a>$2,000</a>のコインを合わせて<a>24枚</a>持っています。コインの合計金額は<a>$37,000</a>です。それぞれのコインの枚数を求めなさい！"
         }
       },
       "modelMatematikaPtLSV": {
@@ -1801,16 +1802,16 @@
           "text": "あるランナーが4日間で<a>少なくとも40 km</a>の練習を完了したいです。初日に<a>9 km</a>、2日目に<a>11 km</a>、3日目に<a>8 km</a>走りました。4日目に最低何km走る必要がありますか？"
         },
         "q7": {
-          "text": "<a>��ート1冊はRp6,000</a>です。アンディは<a>Rp50,000</a>でノートを何冊か買い、<a>少なくともRp8,000</a>残したいです。アンディが買える最大のノート数は何冊ですか？"
+          "text": "<a>ノート1冊は$6,000</a>です。アレックスは<a>$50,000</a>でノートを何冊か買い、<a>少なくとも$8,000</a>残したいです。アレックスが買える最大のノート数は何冊ですか？"
         },
         "q8": {
-          "text": "あるお店では合計購入金額が<a>Rp250,000を超える</a>と割引が受けられます。へラはすでに<a>Rp95,000</a>と<a>Rp72,000</a>の商品を選びました。割引を受けるためにへラがあと最低いくら買い物する必要がありますか？"
+          "text": "あるお店では合計購入金額が<a>$250,000を超える</a>と割引が受けられます。ヘラはすでに<a>$95,000</a>と<a>$72,000</a>の商品を選びました。割引を受けるためにヘラがあと最低いくら買い物する必要がありますか？"
         },
         "q9": {
           "text": "お母さんの現在の年齢は<a>45歳</a>です。娘は現在<a>15歳</a>です。何年後に娘の年齢がお母さんの年齢の半分を<a>超える</a>ようになりますか？"
         },
         "q10": {
-          "text": "リニは1冊Rp8,000の<a>ノートを3冊</a>と、1本Rp3,500の<a>鉛筆</a>を何本か買います。持っているお金は<a>Rp50,000</a>だけです。リニが買える鉛筆の最大本数は何本ですか？"
+          "text": "ライリーは1冊$8,000の<a>ノートを3冊</a>と、1本$3,500の<a>鉛筆</a>を何本か買います。持っているお金は<a>$50,000</a>だけです。ライリーが買える鉛筆の最大本数は何本ですか？"
         },
         "q11": {
           "text": "<a>長方形の畑</a>の縦は<m1/> m、横は<m2/> mです。畑の周囲は<a>64 m以下</a>です。",
@@ -1818,17 +1819,17 @@
           "subB": "畑の最大面積を求めなさい！"
         },
         "q12": {
-          "text": "お父さんが<a>インクカートリッジ5個</a>と<a>用紙3連</a>を買います。インクカートリッジ1個は用紙1連より<a>Rp6,000高い</a>です。お父さんの支払合計が<a>Rp246,000以下</a>のとき、用紙1連の取り得る値段を求めなさい！"
+          "text": "お父さんが<a>インクカートリッジ5個</a>と<a>用紙3連</a>を買います。インクカートリッジ1個は用紙1連より<a>$6,000高い</a>です。お父さんの支払合計が<a>$246,000以下</a>のとき、用紙1連の取り得る値段を求めなさい！"
         },
         "q13": {
-          "text": "<a>バッグ</a>1個の値段は<a>財布</a>1個より<a>Rp8,000高い</a>です。バッグ2個と財布4個の合計金額は<a>Rp80,000以下</a>です。",
+          "text": "<a>バッグ</a>1個の値段は<a>財布</a>1個より<a>$8,000高い</a>です。バッグ2個と財布4個の合計金額は<a>$80,000以下</a>です。",
           "hintPre": "（財布1つの値段を",
-          "hintPost": "ルピアとします。）"
+          "hintPost": "ドルとします。）"
         },
         "q14": {
-          "text": "<a>バガス</a>のお金は<a>リオ</a>のお金の<a>5倍</a>です。バガスとリオの合計金額は<a>Rp180,000未満</a>です。",
-          "hintPre": "（リオのお金を",
-          "hintPost": "ルピアとします。）"
+          "text": "<a>アレックス</a>のお金は<a>サム</a>のお金の<a>5倍</a>です。二人の合計金額は<a>$180,000未満</a>です。",
+          "hintPre": "（サムのお金を",
+          "hintPost": "ドルとします。）"
         },
         "q15": {
           "text": "連続する3つの<a>3の倍数</a>の合計が<a>81以下</a>です。",
@@ -1836,9 +1837,9 @@
           "hintPost": "とします。）"
         },
         "q16": {
-          "text": "<a>店P</a>の利益は<a>店Q</a>の利益の3倍より<a>Rp20,000多い</a>です。両店の利益の合計が<a>Rp160,000以上</a>です。",
+          "text": "<a>店P</a>の利益は<a>$20,000</a>だけ<a>店Q</a>の利益の3倍より多いです。両店の利益の合計が<a>$160,000以上</a>です。",
           "hintPre": "（店Qの利益を",
-          "hintPost": "ルピアとします。）"
+          "hintPost": "ドルとします。）"
         },
         "q17": {
           "text": "<a>長方形</a>の縦の長さは横の2倍より<a>5 cm長い</a>です。この長方形の周囲は<a>46 cm以下</a>です。",
@@ -1936,7 +1937,7 @@
           "e": "ある数の半分の 4 倍の結果が最大 10 である。"
         },
         "q9": {
-          "instruction": "左列の各<a>PtLSV</a>を、右列の<a>正しい説明</a>と対���させなさい！",
+          "instruction": "左列の各<a>PtLSV</a>を、右列の<a>正しい説明</a>と対応させなさい！",
           "colPtLSV": "PtLSV",
           "colDesc": "説明",
           "descP": "x は 3 より大きい",
@@ -1970,7 +1971,7 @@
           "q5": "解集合（B / C / Q）"
         },
         "q1": {
-          "instruction": "<a>変数を整数</a>として、次の���不等式の解集合を求めなさい！"
+          "instruction": "<a>変数を整数</a>として、次の不等式の解集合を求めなさい！"
         },
         "q2": {
           "instruction": "<a>変数を整数</a>として、次の各不等式の解集合を求めなさい！"
@@ -1982,7 +1983,7 @@
           "instruction": "<a>変数を整数</a>として、次の各不等式の解集合を求めなさい！"
         },
         "q5": {
-          "instruction": "<cacah/>、<bulat/>、および<rasional/>について、次の各不等式の解���合を求めなさい！",
+          "instruction": "<cacah/>、<bulat/>、および<rasional/>について、次の各不等式の解集合を求めなさい！",
           "cacah": "自然数",
           "bulat": "整数",
           "rasional": "有理数"
@@ -2019,9 +2020,9 @@
         "backTo": "比のページへ戻る",
         "q1": "建物Aの高さは120メートル、建物Bの高さは150メートルです。建物Bと建物Aの高さの比を最も簡単な形で求めなさい。",
         "q2": "果物かごに赤いリンゴが24個、緑のリンゴが16個入っています。赤いリンゴの個数とかご全体のリンゴの個数の比を最も簡単な形で求めなさい。",
-        "q3": "お父さんの現在の年齢は45歳、ブディの年齢は15歳です。5年前のお父さんとブディの年齢の比を求めなさい。",
-        "q4": "アリの家から学校までの距離は2.5km、チチの家から学校までの距離は500メートルです。アリの家とチチの家それぞれから学校までの距離の比を最も簡単な形で求めなさい。",
-        "q5": "ディカは夜に2時間勉強し、45分ゲームをします。ディカの勉強時間と遊び時間の比を求めなさい。",
+        "q3": "アレックスは45歳、サムは15歳です。5年前のアレックスとサムの年齢の比を求めなさい。",
+        "q4": "アレックスの家から学校までの距離は2.5km、サムの家から学校までの距離は500メートルです。アレックスとサムの家から学校までの距離の比を最も簡単な形で求めなさい。",
+        "q5": "ジョーダンは夜に2時間勉強し、45分ゲームをします。ジョーダンの勉強時間と遊び時間の比を求めなさい。",
         "q6": "大きなペットボトルには1.5リットルの水が入っています。その水を容量300mlのコップに注ぎます。ボトルの水の量とコップの容量の比を求めなさい。",
         "q7": {
           "pre": "ある養鶏場の敷地面積は2.5ヘクタールで、75,000羽の鶏が飼育されています。鶏の密度と農場面積の比を羽/m",
@@ -2042,23 +2043,26 @@
           "post": " です。リンゴとマンゴーの収穫量の差が450 kgのとき、3種類の果物の合計収穫量を求めなさい。"
         },
         "q11": {
-          "stem": "Diketahui perbandingan tiga buah bilangan x, y, dan z adalah 2 : 3 : 5 dan nilai z − x = 15. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-          "s1": "Nilai bilangan y adalah 15.",
-          "s2": "Nilai bilangan z adalah 25.",
-          "s3": "Hasil penjumlahan x + y + z adalah 50."
+          "stem": "3つの数x、y、zの比が2 : 3 : 5で、z − x = 15です。この情報から、次の各記述が正しいか誤りかを判定しなさい。",
+          "statement": "記述",
+          "trueLabel": "正しい",
+          "falseLabel": "誤り",
+          "s1": "yの値は15です。",
+          "s2": "zの値は25です。",
+          "s3": "x + y + zの和は50です。"
         },
         "q12": {
-          "stem": "Perbandingan uang tabungan Rian dan Deni untuk membeli perlengkapan sekolah adalah 3 : 5. Selisih uang tabungan mereka berdua adalah Rp90.000,00. Berdasarkan informasi tersebut, pilihlah semua jawaban yang benar (jawaban bisa lebih dari satu):",
-          "opt1": "Uang tabungan Rian adalah Rp135.000,00.",
-          "opt2": "Uang tabungan Deni adalah Rp225.000,00.",
-          "opt3": "Jika Deni membayar dengan 3 lembar uang seratus ribuan, uang kembaliannya sebesar Rp65.000,00.",
-          "opt4": "Jumlah uang tabungan Rian dan Deni seluruhnya adalah Rp360.000,00."
+          "stem": "アレックスとテイラーの学用品購入のための貯金額の比は3 : 5です。二人の貯金額の差は$90,000です。この情報から、正しいものをすべて選びなさい（複数選択可）。",
+          "opt1": "アレックスの貯金額は$135,000です。",
+          "opt2": "テイラーの貯金額は$225,000です。",
+          "opt3": "テイラーが$100,000札を3枚で支払うと、おつりは$75,000です。",
+          "opt4": "アレックスとテイラーの貯金額の合計は$360,000です。"
         },
         "q13": {
-          "stem": "Tiga jenis barang ditimbang menggunakan alat berbeda. Sepaket buku ditimbang digital menunjukkan hasil 800 gram. Kotak pensil ditimbang jarum menunjukkan angka 1 kg. Tas sekolah ditimbang seimbang terhadap beban 2 kg. Berdasarkan informasi tersebut, pilihlah semua jawaban yang benar:",
-          "opt1": "Perbandingan berat buku dan kotak pensil adalah 4 : 5.",
-          "opt2": "Perbandingan berat buku dan tas adalah 2 : 5.",
-          "opt3": "Perbandingan berat ketiga jenis barang tersebut berturut-turut adalah 4 : 5 : 10."
+          "stem": "3種類の物を異なる道具で測りました。本のセットはデジタルはかりで800グラムでした。筆箱は針式はかりで1 kgでした。スクールバッグは2 kgのおもりと釣り合いました。この情報から、正しいものをすべて選びなさい。",
+          "opt1": "本と筆箱の重さの比は4 : 5です。",
+          "opt2": "本とスクールバッグの重さの比は2 : 5です。",
+          "opt3": "この3種類の重さの比は、この順で4 : 5 : 10です。"
         }
       },
       "perbandinganBertingkat": {
@@ -2067,36 +2071,36 @@
         "instruction": "次の問いを、途中の式も書いて解きなさい。",
         "backTo": "比のページへ戻る",
         "q1": {
-          "pre": "リアンとサンディのお金の比は ",
-          "mid": "、サンディとテディのお金の比は ",
-          "post": " です。3人の合計が20万ルピーのとき、それぞれのお金を求めなさい。"
+          "pre": "アレックスとテイラーのお金の比は ",
+          "mid": "、テイラーとサムのお金の比は ",
+          "post": " です。3人の合計が$200,000のとき、それぞれのお金を求めなさい。"
         },
         "q2": {
           "pre": "赤いボールと青いボールの比は ",
           "mid": "、青いボールと緑のボールの比は ",
-          "post": " です。赤いボールと緑のボールの差が14個のとき、青いボールの数を求めなさい��"
+          "post": " です。赤いボールと緑のボールの差が14個のとき、青いボールの数を求めなさい。"
         },
         "q3": {
-          "pre": "ピタとキランの貯金の比は ",
-          "mid": "、キランとリナの貯金の比は ",
-          "post": " です。ピタの貯金が30,000ルピーのとき、リナの貯金はいくらですか？"
+          "pre": "アレックスとテイラーの貯金の比は ",
+          "mid": "、テイラーとサムの貯金の比は ",
+          "post": " です。アレックスの貯金が$30,000のとき、サムの貯金はいくらですか？"
         },
         "q4": {
-          "pre": "アルディとビマの身長の比は ",
-          "mid": "、ビマとチコの身長の比は ",
-          "post": " です。アルディとチコの身長の合計が150 cmのとき、ビマの身長を求めなさい。"
+          "pre": "アレックスとテイラーの身長の比は ",
+          "mid": "、テイラーとサムの身長の比は ",
+          "post": " です。アレックスとサムの身長の合計が150 cmのとき、テイラーの身長を求めなさい。"
         },
         "q5": {
-          "pre": "ラーラとシタの試験の点数の比は ",
-          "mid": "、シタとタラの比は ",
+          "pre": "アレックスとテイラーの試験の点数の比は ",
+          "mid": "、テイラーとサムの比は ",
           "intro": " です。3人の合計点が310点のとき、次を求めなさい：",
           "a": "a. それぞれの点数",
-          "b": "b. タラとラーラの点数の差"
+          "b": "b. サムとアレックスの点数の差"
         },
         "q6": {
-          "pre": "アリとボウォの事業資金の比は ",
-          "mid": "、ボウォとチャンドラの比は ",
-          "post": " です。アリとチャンドラの資金の差が49,000ルピーのとき、3人の合計資金を求めなさい。"
+          "pre": "アレックスとテイラーの事業資金の比は ",
+          "mid": "、テイラーとサムの事業資金の比は ",
+          "post": " です。アレックスとサムの資金の差が$49,000のとき、3人の合計資金を求めなさい。"
         },
         "q7": {
           "pre": "3本の棒A、B、Cの長さの比は次のとおりです：A : B = ",
@@ -2111,10 +2115,13 @@
           "b": "b. 3人のビー玉の合計"
         },
         "q9": {
-          "stem": "Perbandingan banyak kelereng Andi dan Budi adalah 2 : 3. Sementara itu, perbandingan banyak kelereng Budi dan Candra adalah 4 : 5. Diketahui selisih kelereng antara anak yang memiliki kelereng terbanyak dan tersedikit adalah 14 buah. Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-          "s1": "Banyak kelereng Budi adalah 24 buah.",
-          "s2": "Perbandingan banyak kelereng Andi dan Candra adalah 8 : 15.",
-          "s3": "Jumlah kelereng mereka bertiga seluruhnya adalah 70 buah."
+          "stem": "アレックスとテイラーのビー玉の比は2 : 3、テイラーとサムのビー玉の比は4 : 5です。最も多い人と最も少ない人のビー玉の差は14個です。この情報から、次の各記述が正しいか誤りか判定しなさい。",
+          "statement": "記述",
+          "trueLabel": "正しい",
+          "falseLabel": "誤り",
+          "s1": "テイラーのビー玉は24個です。",
+          "s2": "アレックスとサムのビー玉の比は8 : 15です。",
+          "s3": "3人のビー玉の合計は70個です。"
         }
       },
       "perbandinganSenilai": {
@@ -2137,34 +2144,34 @@
         "q3": "ある農家は30頭の牛に15日分の飼料を持っています。さらに15頭購入した場合、飼料は何日で尽きますか？",
         "q4": "デジタル写真プリント機が高画質写真60枚を5分で印刷できます。84枚の注文を印刷するには何分かかりますか？",
         "q5": "あるシェルターは20匹の猫に25日分のドライフードを持っています。さらに5匹加わると、食料は何日で尽きますか？",
-        "q6": "アディはある仕事を4時間で終わらせることができます。ブディは同じ仕事を6時間で終わらせることができます。2人が一緒に取り組むと、何時間で完成しますか？",
+        "q6": "アレックスはある仕事を4時間で終わらせることができます。テイラーは同じ仕事を6時間で終わらせることができます。2人が一緒に取り組むと、何時間で完成しますか？",
         "q7": "ポンプPは2時間、ポンプQは5時間、ポンプRは10時間でタンクを満水にできます。3台同時に稼働させると、何時間で満水になりますか？",
         "q8": "ある文化祭のステージ準備は、6人の技術者が作業した場合24日で完了する見込みです。4日間作業した後、嵐のため8日間作業が中断されました。当初の予定どおりに完成させるには、何人の技術者を追加する必要がありますか？",
         "q9": "4人の仕立て職人が20日で制服の注文を完成させることができます。4日間作業した後、停電により12日間作業が全停止しました。予定通りに完成させるには、何人の仕立て職人を追加する必要がありますか？",
         "q10": "大型の結婚式ケータリング注文は、3人のシェフが担当すれば10日、8人の厨房スタッフが担当すれば9日で完成します。5人のシェフと6人の厨房スタッフが一緒に作業した場合、何日で完成しますか？",
         "q11": {
-          "stem": "Sebuah kendaraan membutuhkan 20 liter bensin untuk menempuh jarak 300 km. Jika tangki kendaraan tersebut terisi 32 liter bensin, jarak maksimum yang dapat ditempuh adalah ....",
+          "stem": "ある車は20リットルのガソリンで300 km走ります。タンクに32リットルのガソリンが入っているとき、最大で何km走れますか。",
           "optA": "A. 420 km",
           "optB": "B. 450 km",
           "optC": "C. 480 km",
           "optD": "D. 520 km"
         },
         "q12": {
-          "stem": "Ibu membeli pupuk tanaman seberat 30 kg yang dikemas dalam 6 kantong. Laju perubahan antara berat pupuk terhadap banyaknya kantong pupuk yang tepat adalah ....",
+          "stem": "庭師が植物用肥料30 kgを袋6個に分けて購入しました。肥料の重量と袋の数の変化率として正しいものはどれですか。",
           "optA": "A. 10 kg / 3 kantong",
           "optB": "B. 15 kg / 2 kantong",
           "optC": "C. 5 kg / 1 kantong",
           "optD": "D. 20 kg / 4 kantong"
         },
         "q13": {
-          "stem": "Seorang perenang dapat menempuh jarak 200 meter dalam waktu 20 detik. Laju perubahan satuan kecepatan perenang tersebut adalah ....",
+          "stem": "ある水泳選手は200メートルを20秒で泳ぎます。この選手の単位あたりの速さとして正しいものはどれですか。",
           "optA": "A. 8 m/detik",
           "optB": "B. 10 m/detik",
           "optC": "C. 12 m/detik",
           "optD": "D. 15 m/detik"
         },
         "q14": {
-          "stem": "Untuk membuat 15 porsi makanan dibutuhkan 6 kg beras. Jika warung makan memiliki persediaan 10 kg beras dan akan digunakan seluruhnya, banyak porsi makanan yang dapat dibuat adalah ....",
+          "stem": "料理15人分を作るのに米6 kg必要です。レストランに米10 kgあり、すべて使用する場合、何人分作れますか。",
           "optA": "A. 20 porsi",
           "optB": "B. 25 porsi",
           "optC": "C. 30 porsi",
@@ -2219,7 +2226,7 @@
           "optD": "D. 0.3 cm"
         },
         "q7": {
-          "stemIntro": "次の��の平面図を見なさい。",
+          "stemIntro": "次の家の平面図を見なさい。",
           "imgAlt": "家の平面図",
           "stem": "平面図の縮尺が1 : 200のとき、実際の建物の面積は…",
           "optA": "A. 252 m",
@@ -2236,7 +2243,7 @@
           "optD": "D. 11,250 m"
         },
         "q9": {
-          "stem": "縮尺1 : 1,200,000の地図上で2都市間の距離は5 cmです。アンディは都市Aから都市Bまでバイクで平均時速40 kmで移動します。07:15に出発し、途中30分休憩した場合、都市Bには何時に到着しますか。",
+          "stem": "縮尺1 : 1,200,000の地図上で2都市間の距離は5 cmです。アレックスは都市Aから都市Bまでバイクで平均時速40 kmで移動します。07:15に出発し、途中30分休憩した場合、都市Bには何時に到達しますか。",
           "optA": "A. 09:45",
           "optB": "B. 08:45",
           "optC": "C. 09:15",
@@ -2250,31 +2257,34 @@
           "optD": "D. 2,000,000リットル"
         },
         "q11": {
-          "stem": "Sebuah monumen dipotret dengan skala pengecilan 1/50 kali. Jika tinggi monumen sebenarnya adalah 15 m, berapa cm tinggi monumen pada foto tersebut?",
+          "stem": "記念碑を1/50の縮小スケールで撮影しました。実際の高さが15 mのとき、写真上の高さは何cmですか。",
           "optA": "A. 10 cm",
           "optB": "B. 15 cm",
           "optC": "C. 25 cm",
           "optD": "D. 30 cm"
         },
         "q12": {
-          "stem": "Sebuah peta wilayah memiliki skala 1 : 600.000. Farhan mengendarai sepeda motor dari kota P ke kota Q dengan kecepatan rata-rata 50 km/jam dan membutuhkan waktu 3 jam. Jarak antara kota P dan kota Q pada peta tersebut adalah ....",
+          "stem": "ある地域の地図の縮尺は1 : 600,000です。アレックスが時速50 kmで都市Pから都市Qまで3時間移動したとき、地図上の距離はいくらですか。",
           "optA": "A. 15 cm",
           "optB": "B. 20 cm",
           "optC": "C. 25 cm",
           "optD": "D. 30 cm"
         },
         "q13": {
-          "stem": "Pak Heru adalah seorang arsitek. Ia membuat denah rancangan sebuah aula gedung beserta lahan parkirnya pada kertas gambar berukuran 40 cm × 25 cm. Diketahui ukuran panjang dan lebar lahan aula sebenarnya berturut-turut adalah 16 m dan 10 m. Berdasarkan informasi tersebut, pilihlah semua skala yang mungkin digunakan Pak Heru:",
+          "stem": "建築家が、会館と駐車場を含む平面図を40 cm × 25 cmの用紙に作図します。会館の実際の長さと幅はそれぞれ16 mと10 mです。考えられる縮尺をすべて選びなさい。",
           "opt1": "1 : 30",
           "opt2": "1 : 40",
           "opt3": "1 : 50",
           "opt4": "1 : 60"
         },
         "q14": {
-          "stem": "Perhatikan informasi peta pulau dengan skala 1 : 500.000 berikut! Berdasarkan informasi tersebut, tentukan Benar atau Salah untuk setiap pernyataan berikut!",
-          "s1": "Jika jarak Kota A ke B pada peta 12 cm, jarak sebenarnya adalah 60 km.",
-          "s2": "Jika jarak Kota B ke C pada peta 20 cm, jarak sebenarnya adalah 100 km.",
-          "s3": "Jika jarak sebenarnya dua kota adalah 150 km, jarak pada petanya adalah 25 cm."
+          "stem": "縮尺1 : 500,000の島の地図を見て、次の各記述が正しいか誤りか判定しなさい。",
+          "statement": "記述",
+          "trueLabel": "正しい",
+          "falseLabel": "誤り",
+          "s1": "地図上のAとBの距離が12 cmなら、実際の距離は60 kmです。",
+          "s2": "地図上のBとCの距離が20 cmなら、実際の距離は100 kmです。",
+          "s3": "実際の距離が150 kmなら、地図上の距離は25 cmです。"
         }
       },
       "perbandinganCampuran": {
@@ -2289,25 +2299,25 @@
         "q5": "Aタイプの印刷機3台は5時間で3,000冊を印刷できます。Bタイプの印刷機4台は6時間で4,800冊を印刷できます。Aタイプ2台とBタイプ3台を同時に稼働させた場合、8,000冊を印刷するのに何時間かかりますか？",
         "q6": "ある織物工場は、大容量の現代的な織機2台を使えば12日間で注文を完成でき、小容量の伝統的な織機4台を使えば18日間で完成できます。現代的な織機3台と伝統的な織機3台を同時に稼働させた場合、何日で注文を完成できますか？",
         "q7": {
-          "stem": "Pak Hendra merencanakan pengerjaan renovasi toko yang dikerjakan oleh 12 pekerja selesai dalam waktu 30 hari. Jika Pak Hendra menginginkan renovasi tersebut selesai lebih cepat dalam waktu 20 hari, banyak pekerja tambahan yang diperlukan adalah ....",
-          "optA": "A. 4 orang",
-          "optB": "B. 6 orang",
-          "optC": "C. 18 orang",
-          "optD": "D. 24 orang"
+          "stem": "アレックスは、12人の作業員で30日かかる店舗改装を計画しています。改装を20日で完成させるには、追加で何人必要ですか。",
+          "optA": "A. 4人",
+          "optB": "B. 6人",
+          "optC": "C. 18人",
+          "optD": "D. 24人"
         },
         "q8": {
-          "stem": "Persediaan pakan ternak cukup untuk 40 ekor sapi selama 18 hari. Jika peternak menambah 5 ekor sapi lagi, persediaan pakan tersebut akan habis dalam ....",
-          "optA": "A. 12 hari",
-          "optB": "B. 14 hari",
-          "optC": "C. 16 hari",
-          "optD": "D. 20 hari"
+          "stem": "飼料は40頭の牛に18日間分あります。さらに牛を5頭増やすと、飼料は何日で尽きますか。",
+          "optA": "A. 12日",
+          "optB": "B. 14日",
+          "optC": "C. 16日",
+          "optD": "D. 20日"
         },
         "q9": {
-          "stem": "Kontraktor memprediksi pembuatan jembatan selesai dalam 40 hari dengan 15 pekerja. Setelah 10 hari bekerja, proyek terhenti selama 6 hari akibat kendala cuaca. Jika proyek harus selesai tepat sesuai jadwal semula, berapa tambahan pekerja yang dibutuhkan?",
-          "optA": "A. 3 orang",
-          "optB": "B. 4 orang",
-          "optC": "C. 5 orang",
-          "optD": "D. 6 orang"
+          "stem": "請負業者は、橋を15人で40日で完成できると見積もっています。10日間作業した後、悪天候で6日間停止しました。当初の予定通り完成させるには、追加で何人必要ですか。",
+          "optA": "A. 3人",
+          "optB": "B. 4人",
+          "optC": "C. 5人",
+          "optD": "D. 6人"
         }
       }
     },

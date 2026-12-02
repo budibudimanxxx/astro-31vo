@@ -4,6 +4,9 @@ import PageNavigation from "@/components/PageNavigation";
 import { Grid3X3, ChevronDown, ChevronUp, Filter } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { playPopSound } from "@/hooks/useAudio";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
+import { HIMPUNAN_TRANSLATIONS, HIMPUNAN_EASY_QUESTIONS } from "./HimpunanTranslations";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 
@@ -131,12 +134,12 @@ const HimpunanNotasiSVG = ({ cara, contoh }: { cara: string; contoh: string }) =
   <svg viewBox="0 0 300 100" className="w-full max-w-sm mx-auto my-3 rounded-lg bg-slate-800/60 border border-slate-600 p-1">
     <rect x="5" y="5" width="290" height="90" rx="6" fill="rgba(0,0,0,0.15)" stroke="#334155" strokeWidth="1"/>
     <rect x="15" y="18" width="120" height="30" rx="4" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" strokeWidth="1.5"/>
-    <text x="75" y="30" fill="#fbbf24" fontSize="8" textAnchor="middle" fontFamily="monospace">Cara</text>
+    <text x="75" y="30" fill="#fbbf24" fontSize="8" textAnchor="middle" fontFamily="monospace">A</text>
     <text x="75" y="42" fill="var(--icon-color)" fontSize="9" textAnchor="middle" fontFamily="monospace" fontWeight="bold">{cara}</text>
     <rect x="152" y="18" width="135" height="30" rx="4" fill="rgba(34,197,94,0.2)" stroke="#22c55e" strokeWidth="1.5"/>
-    <text x="219" y="30" fill="#4ade80" fontSize="8" textAnchor="middle" fontFamily="monospace">Contoh</text>
+    <text x="219" y="30" fill="#4ade80" fontSize="8" textAnchor="middle" fontFamily="monospace">P(x)</text>
     <text x="219" y="42" fill="var(--icon-color)" fontSize="8" textAnchor="middle" fontFamily="monospace">{contoh}</text>
-    <text x="148" y="82" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">Himpunan bilangan asli &lt; 5</text>
+    <text x="148" y="82" fill="#94a3b8" fontSize="8" textAnchor="middle" fontFamily="monospace">A = &#123;x | x &lt; 5, x∈ℕ&#125;</text>
   </svg>
 );
 
@@ -151,18 +154,18 @@ const RumusHimpunanSVG = ({ rumus, keterangan }: { rumus: string; keterangan: st
 );
 
 const visualMap: Record<string, React.ReactNode> = {
-  "venn-irisan": <VennDuaSVG labelA="A" labelB="B" labelS="Semesta" warnA="hanya A" warnAB="A∩B" warnB="hanya B" showIris />,
-  "venn-gabungan": <VennDuaSVG labelA="A" labelB="B" labelS="Semesta" warnA="∈A" warnAB="∈A&B" warnB="∈B" showGabung />,
-  "venn-A-saja": <VennDuaSVG labelA="A" labelB="B" labelS="Semesta" warnA="hanya A" warnAB="∈A∩B" warnB="hanya B" showA />,
-  "venn-komplemen": <VennKomplementSVG labelA="{...}" labelS="{1,2,...,10}" members="di luar A" />,
-  "venn-selisih": <VennSelisihSVG labelA="∈A" labelB="B" selisih="anggota A−B" />,
+  "venn-irisan": <VennDuaSVG labelA="A" labelB="B" labelS="S" warnA="A" warnAB="A∩B" warnB="B" showIris />,
+  "venn-gabungan": <VennDuaSVG labelA="A" labelB="B" labelS="S" warnA="A" warnAB="A∩B" warnB="B" showGabung />,
+  "venn-A-saja": <VennDuaSVG labelA="A" labelB="B" labelS="S" warnA="A" warnAB="A∩B" warnB="B" showA />,
+  "venn-komplemen": <VennKomplementSVG labelA="{...}" labelS="{1,2,...,10}" members="S−A" />,
+  "venn-selisih": <VennSelisihSVG labelA="A" labelB="B" selisih="A−B" />,
   "venn-tiga": <VennTigaSVG a="4" b="3" c="5" ab="2" bc="1" ac="3" abc="2" />,
-  "kardinalitas-5": <KardinalitasSVG n={5} label="A = bil. ganjil < 10" members="1, 3, 5, 7, 9" />,
-  "kardinalitas-4": <KardinalitasSVG n={4} label="A = faktor dari 12" members="1, 2, 3, 4, 6, 12" />,
-  "notasi-daftar": <HimpunanNotasiSVG cara="Mendaftar" contoh="{1, 2, 3, 4}" />,
-  "notasi-builder": <HimpunanNotasiSVG cara="Notasi Pembentuk" contoh="{x | x < 5, x∈ℕ}" />,
-  "rumus-gabungan": <RumusHimpunanSVG rumus="n(A∪B) = n(A) + n(B) − n(A∩B)" keterangan="Prinsip Inklusi-Eksklusi untuk dua himpunan" />,
-  "rumus-tiga-himpunan": <RumusHimpunanSVG rumus="n(A∪B∪C) = n(A)+n(B)+n(C)−n(A∩B)−n(B∩C)−n(A∩C)+n(A∩B∩C)" keterangan="Prinsip Inklusi-Eksklusi untuk tiga himpunan" />,
+  "kardinalitas-5": <KardinalitasSVG n={5} label="A = {1, 3, 5, 7, 9}" members="1, 3, 5, 7, 9" />,
+  "kardinalitas-4": <KardinalitasSVG n={6} label="A = {1, 2, 3, 4, 6, 12}" members="1, 2, 3, 4, 6, 12" />,
+  "notasi-daftar": <HimpunanNotasiSVG cara="{1, 2, 3, 4}" contoh="{1, 2, 3, 4}" />,
+  "notasi-builder": <HimpunanNotasiSVG cara="{x | P(x)}" contoh="{x | x < 5, x∈ℕ}" />,
+  "rumus-gabungan": <RumusHimpunanSVG rumus="n(A∪B) = n(A) + n(B) − n(A∩B)" keterangan="n(A∪B)" />,
+  "rumus-tiga-himpunan": <RumusHimpunanSVG rumus="n(A∪B∪C) = n(A)+n(B)+n(C)−n(A∩B)−n(B∩C)−n(A∩C)+n(A∩B∩C)" keterangan="n(A∪B∪C)" />,
   "venn-konteks-1": <VennDuaSVG labelA="Mat" labelB="IPA" labelS="36 siswa" warnA="15" warnAB="8" warnB="12" showGabung />,
   "venn-konteks-2": <VennDuaSVG labelA="Sepak Bola" labelB="Basket" labelS="40 siswa" warnA="18" warnAB="7" warnB="10" showGabung />,
 };
@@ -179,7 +182,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Himpunan adalah kumpulan objek yang terdefinisi dengan jelas (well-defined). Artinya, dapat ditentukan apakah suatu objek termasuk anggota atau bukan.",
       steps: ["A, C, D bersifat subjektif (tidak pasti ukurannya)", "B: 'bilangan asli < 5' = {1, 2, 3, 4} → terdefinisi dengan jelas ✓"],
-      formula: "\\text{Himpunan: kumpulan objek yang well-defined}"
+      formula: "\\{x \\mid P(x)\\}"
     }
   },
   {
@@ -191,7 +194,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Simbol ∈ artinya 'anggota dari', dan ∉ artinya 'bukan anggota dari'.",
       steps: ["A: 5 ∉ A (5 bukan bilangan genap dalam A) → SALAH", "B: 6 ∈ A → SALAH", "C: 8 ∈ A → BENAR ✓", "D: 10 ∈ A → SALAH"],
-      formula: "x \\in A \\Leftrightarrow x \\text{ adalah anggota himpunan } A"
+      formula: "x \\in A"
     }
   },
   {
@@ -202,7 +205,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "n(A) menyatakan banyaknya anggota (kardinalitas) himpunan A.",
       steps: ["B = {a, b, c, d, e}", "Anggota: a, b, c, d, e → ada 5 anggota", "n(B) = 5"],
-      formula: "n(A) = \\text{banyaknya anggota himpunan } A"
+      formula: "n(A)"
     }
   },
   {
@@ -220,12 +223,12 @@ const soalHimpunan: Question[] = [
     id: 5, type: "PG", difficulty: "Mudah", category: "Menyatakan Himpunan",
     question: "Himpunan $\\{1, 3, 5, 7, 9\\}$ jika dinyatakan dengan notasi pembentuk himpunan adalah ...",
     svgKey: "notasi-builder",
-    options: ["A. $\\{x \\mid x < 10, x \\in \\mathbb{N}\\}$", "B. $\\{x \\mid x \\text{ bilangan ganjil}, 1 \\leq x \\leq 9\\}$", "C. $\\{x \\mid x \\text{ bilangan genap}, x < 10\\}$", "D. $\\{x \\mid x \\text{ bilangan prima}, x < 10\\}$"],
-    correctAnswer: "B. $\\{x \\mid x \\text{ bilangan ganjil}, 1 \\leq x \\leq 9\\}$",
+    options: ["A. Bilangan asli kurang dari 10", "B. Bilangan ganjil dengan $1 \\leq x \\leq 9$", "C. Bilangan genap kurang dari 10", "D. Bilangan prima kurang dari 10"],
+    correctAnswer: "B. Bilangan ganjil dengan $1 \\leq x \\leq 9$",
     explanation: {
       concept: "Notasi pembentuk himpunan: {x | syarat x}. Himpunan {1,3,5,7,9} adalah bilangan ganjil dari 1 sampai 9.",
       steps: ["A: bilangan asli < 10 = {1,2,3,4,5,6,7,8,9} → terlalu banyak", "B: bilangan ganjil, 1≤x≤9 = {1,3,5,7,9} → BENAR ✓", "C: bilangan genap → beda", "D: bilangan prima < 10 = {2,3,5,7} → beda"],
-      formula: "\\{x \\mid P(x)\\} \\text{ dibaca: himpunan semua } x \\text{ yang memenuhi } P(x)"
+      formula: "\\{x \\mid P(x)\\}"
     }
   },
   {
@@ -249,7 +252,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Komplemen A (Aᶜ atau A') adalah himpunan anggota S yang bukan anggota A.",
       steps: ["S = {1,2,3,4,5,6}", "A = {2,4,6}", "Aᶜ = S − A = {1,3,5}"],
-      formula: "A^c = S - A = \\{x \\mid x \\in S \\text{ dan } x \\notin A\\}"
+      formula: "A^c = S \\setminus A"
     }
   },
   {
@@ -261,7 +264,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Irisan A ∩ B adalah himpunan anggota yang ada di A sekaligus di B.",
       steps: ["P = {1,2,3,4,5}", "Q = {3,4,5,6,7}", "Yang ada di keduanya: 3, 4, 5", "P ∩ Q = {3,4,5}"],
-      formula: "A \\cap B = \\{x \\mid x \\in A \\text{ dan } x \\in B\\}"
+      formula: "A \\cap B = \\{x \\mid x \\in A, x \\in B\\}"
     }
   },
   {
@@ -273,7 +276,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Gabungan A ∪ B adalah himpunan semua anggota yang ada di A atau di B (tidak boleh ada yang ditulis dua kali).",
       steps: ["A = {1,2,3}", "B = {3,4,5}", "A ∪ B = {1,2,3,4,5} (3 cukup ditulis sekali)"],
-      formula: "A \\cup B = \\{x \\mid x \\in A \\text{ atau } x \\in B\\}"
+      formula: "A \\cup B = \\{x \\mid x \\in A \\lor x \\in B\\}"
     }
   },
   {
@@ -295,19 +298,19 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Banyaknya himpunan bagian dari himpunan dengan n anggota = 2ⁿ.",
       steps: ["n(A) = 3", "Banyak himpunan bagian = $2^3 = 8$", "Yaitu: ∅, {p}, {q}, {r}, {p,q}, {p,r}, {q,r}, {p,q,r}"],
-      formula: "\\text{Banyak himpunan bagian} = 2^{n(A)}"
+      formula: "2^{n(A)}"
     }
   },
   {
     id: 12, type: "PG", difficulty: "Mudah", category: "Kardinalitas",
-    question: "Diketahui $A = \\{x \\mid x \\text{ adalah faktor dari 12}\\}$. Nilai $n(A)$ adalah ...",
+    question: "Diketahui A adalah himpunan faktor positif dari 12. Nilai $n(A)$ adalah ...",
     svgKey: "kardinalitas-4",
     options: ["A. 4", "B. 5", "C. 6", "D. 7"],
     correctAnswer: "C. 6",
     explanation: {
       concept: "Faktor 12 adalah semua bilangan yang membagi 12 habis.",
       steps: ["12 = 1×12 = 2×6 = 3×4", "Faktor 12 = {1, 2, 3, 4, 6, 12}", "n(A) = 6"],
-      formula: "\\text{Faktor } n = \\{a \\mid n \\div a = \\text{bulat}\\}"
+      formula: "A = \\{1, 2, 3, 4, 6, 12\\}"
     }
   },
   {
@@ -318,7 +321,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Dua himpunan dikatakan sama jika memiliki anggota yang persis sama (urutan tidak penting).",
       steps: ["A = {1,2,3}", "B = {3,1,2}", "Anggota keduanya: 1, 2, 3 → SAMA", "A = B ✓"],
-      formula: "A = B \\Leftrightarrow A \\subseteq B \\text{ dan } B \\subseteq A"
+      formula: "A = B \\Leftrightarrow A \\subseteq B \\land B \\subseteq A"
     }
   },
   {
@@ -329,7 +332,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Jika tidak ada anggota yang sama, maka irisan dua himpunan adalah himpunan kosong. Dua himpunan demikian disebut saling lepas (disjoint).",
       steps: ["A = {a,b,c}", "B = {d,e,f}", "Tidak ada anggota yang sama", "A ∩ B = ∅"],
-      formula: "A \\cap B = \\emptyset \\Rightarrow A \\text{ dan } B \\text{ saling lepas}"
+      formula: "A \\cap B = \\emptyset"
     }
   },
   {
@@ -353,7 +356,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Selisih A − B adalah himpunan anggota A yang tidak termasuk anggota B.",
       steps: ["A = {1,2,3,4,5}", "B = {3,4,5,6,7}", "Yang ada di A tapi tidak di B: 1, 2", "A − B = {1,2}"],
-      formula: "A - B = \\{x \\mid x \\in A \\text{ dan } x \\notin B\\}"
+      formula: "A - B = \\{x \\mid x \\in A, x \\notin B\\}"
     }
   },
   {
@@ -364,7 +367,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Himpunan kosong merupakan himpunan bagian dari setiap himpunan.",
       steps: ["∅ ⊆ A berlaku untuk setiap himpunan A", "Karena tidak ada anggota ∅ yang melanggar syarat ⊆", "∅ ⊆ ∅, ∅ ⊆ {1,2,3}, dst."],
-      formula: "\\emptyset \\subseteq A \\text{ untuk setiap himpunan } A"
+      formula: "\\emptyset \\subseteq A"
     }
   },
   {
@@ -376,12 +379,12 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Pada diagram Venn, irisan A ∩ B digambarkan sebagai daerah yang dimiliki bersama oleh kedua lingkaran.",
       steps: ["A ∩ B = anggota yang ada di A sekaligus di B", "Daerah tumpang tindih mewakili elemen yang ada di kedua himpunan"],
-      formula: "A \\cap B \\text{ = daerah irisan (tumpang tindih)}"
+      formula: "A \\cap B"
     }
   },
   {
     id: 19, type: "PG", difficulty: "Mudah", category: "Kardinalitas",
-    question: "Himpunan $C = \\{x \\mid x \\text{ adalah huruf vokal}\\}$. Nilai $n(C)$ adalah ...",
+    question: "Himpunan C terdiri dari huruf vokal dalam alfabet, yaitu $\\{a, e, i, o, u\\}$. Nilai $n(C)$ adalah ...",
     options: ["A. 4", "B. 5", "C. 6", "D. 7"],
     correctAnswer: "B. 5",
     explanation: {
@@ -398,7 +401,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Himpunan semesta (S) harus memuat semua anggota himpunan yang dibicarakan.",
       steps: ["{2,3,5,7} = himpunan bilangan prima kurang dari 10", "Himpunan semesta yang tepat = himpunan bilangan prima ✓"],
-      formula: "A \\subseteq S \\text{ (himpunan semesta memuat semua anggota A)}"
+      formula: "A \\subseteq S"
     }
   },
   {
@@ -442,7 +445,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Himpunan bagian sejati (proper subset) adalah himpunan bagian yang bukan himpunan itu sendiri.",
       steps: ["Semua himpunan bagian dari {x,y}: ∅, {x}, {y}, {x,y} → 4 buah", "Himpunan bagian sejati (tanpa {x,y} sendiri): ∅, {x}, {y} → 3 buah"],
-      formula: "\\text{Proper subset} = 2^n - 1"
+      formula: "2^{n(A)} - 1"
     }
   },
   {
@@ -470,7 +473,7 @@ const soalHimpunan: Question[] = [
   {
     id: 27, type: "PG", difficulty: "Mudah", category: "Keanggotaan",
     question: "Dari himpunan $A = \\{2, 4, 6, 8, 10\\}$, pernyataan yang benar adalah ...",
-    options: ["A. $7 \\in A$", "B. $n(A) = 4$", "C. $6 \\in A$", "D. $A \\text{ adalah himpunan bilangan prima}$"],
+    options: ["A. $7 \\in A$", "B. $n(A) = 4$", "C. $6 \\in A$", "D. A adalah himpunan bilangan prima"],
     correctAnswer: "C. $6 \\in A$",
     explanation: {
       concept: "Memeriksa keanggotaan dan sifat himpunan secara teliti.",
@@ -497,7 +500,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Himpunan tak berhingga adalah himpunan yang anggotanya tidak dapat dihitung batasnya.",
       steps: ["A: alfabet = {a,b,...,z} → 26 anggota → berhingga", "B: {1,2,3,...} → tak berhingga ✓", "C: 7 anggota → berhingga", "D: 12 anggota → berhingga"],
-      formula: "\\mathbb{N} = \\{1,2,3,\\ldots\\} \\text{ (tak berhingga)}"
+      formula: "\\mathbb{N} = \\{1,2,3,\\ldots\\}"
     }
   },
   {
@@ -519,7 +522,7 @@ const soalHimpunan: Question[] = [
     explanation: {
       concept: "Cari anggota yang ada di kedua himpunan sekaligus.",
       steps: ["A = {2,3,5,7}", "B = {1,3,5,7,9}", "A ∩ B = {3,5,7} (yang ada di keduanya)"],
-      formula: "A \\cap B = \\{x \\mid x \\in A \\text{ dan } x \\in B\\}"
+      formula: "A \\cap B = \\{x \\mid x \\in A, x \\in B\\}"
     }
   },
   {
@@ -1409,16 +1412,24 @@ const typeColor: Record<QuestionType, string> = {
   "MCMA": "bg-violet-500/20 text-violet-400 border-violet-500/30",
   "Benar/Salah": "bg-fuchsia-500/20 text-fuchsia-400 border-fuchsia-500/30"
 };
-const typeLabel: Record<QuestionType, string> = {
-  "PG": "Pilihan Ganda",
-  "MCMA": "PG Kompleks MCMA",
-  "Benar/Salah": "PG Kompleks B/S"
-};
+type HimpunanUiText = typeof HIMPUNAN_TRANSLATIONS.id;
 
-const SoalCard = ({ soal }: { soal: Question }) => {
+const SoalCard = ({ soal, uiText }: { soal: Question; uiText: HimpunanUiText }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { language } = useLanguage();
+  const easy = HIMPUNAN_EASY_QUESTIONS[language]?.[soal.id];
   const isMCMA = soal.type === "MCMA";
   const isBS = soal.type === "Benar/Salah";
+  const difficultyLabel: Record<Difficulty, string> = {
+    Mudah: uiText.easy,
+    Sedang: uiText.medium,
+    Sulit: uiText.hard,
+  };
+  const questionTypeLabel: Record<QuestionType, string> = {
+    PG: uiText.pg,
+    MCMA: uiText.mcmaLong,
+    "Benar/Salah": uiText.trueFalseLong,
+  };
   return (
     <div className="group relative bg-card/40 backdrop-blur-xl border border-border/50 rounded-2xl overflow-hidden hover:border-primary/40 transition-all duration-500"
       style={{ background: "linear-gradient(135deg,rgba(30,41,59,0.6) 0%,rgba(15,23,42,0.8) 100%)", boxShadow: "0 8px 32px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.05)" }}>
@@ -1427,13 +1438,13 @@ const SoalCard = ({ soal }: { soal: Question }) => {
       <div className="relative p-5 md:p-6">
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <span className="text-xs font-bold text-primary/80 bg-primary/10 px-2 py-1 rounded-md">#{soal.id}</span>
-          <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${difficultyColor[soal.difficulty]}`}>{soal.difficulty}</span>
-          <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${typeColor[soal.type]}`}>{typeLabel[soal.type]}</span>
-          <span className="text-xs text-white/30 font-body">{soal.category}</span>
+          <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${difficultyColor[soal.difficulty]}`}>{difficultyLabel[soal.difficulty]}</span>
+          <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${typeColor[soal.type]}`}>{questionTypeLabel[soal.type]}</span>
+          <span className="text-xs text-white/30 font-body">{easy?.category ?? soal.category}</span>
         </div>
         <div className="mb-4">
           <div className="text-foreground font-body text-sm md:text-base leading-relaxed whitespace-pre-line">
-            <MathText text={soal.question} />
+            <MathText text={easy?.question ?? soal.question} />
           </div>
           {soal.svgKey && visualMap[soal.svgKey] && <div className="mt-3">{visualMap[soal.svgKey]}</div>}
           {soal.table && <div className="mt-3"><TableVisual table={soal.table} /></div>}
@@ -1443,7 +1454,7 @@ const SoalCard = ({ soal }: { soal: Question }) => {
           <div className="space-y-2 mb-4">
             {soal.options.map((opt, i) => (
               <div key={i} className={`text-sm px-4 py-2.5 rounded-xl border font-body transition-all duration-200 ${opt === soal.correctAnswer ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300" : "border-border/40 bg-card/30 text-white/70"}`}>
-                <MathText text={opt} />
+                <MathText text={easy?.options[i] ?? opt} />
               </div>
             ))}
           </div>
@@ -1475,7 +1486,7 @@ const SoalCard = ({ soal }: { soal: Question }) => {
               <div key={i} className="flex items-start justify-between gap-3 text-sm px-4 py-2.5 rounded-xl border border-border/40 bg-card/30 font-body">
                 <span className="text-white/80"><MathText text={`(${i+1}) ${stmt.text}`} /></span>
                 <span className={`shrink-0 text-xs font-bold px-2 py-1 rounded-full ${stmt.isCorrect ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"}`}>
-                  {stmt.isCorrect ? "BENAR" : "SALAH"}
+                  {stmt.isCorrect ? uiText.trueLabel.toUpperCase() : uiText.falseLabel.toUpperCase()}
                 </span>
               </div>
             ))}
@@ -1485,23 +1496,23 @@ const SoalCard = ({ soal }: { soal: Question }) => {
         <button onClick={() => { playPopSound(); setIsOpen(v => !v); }}
           className="flex items-center gap-2 text-xs text-primary/70 hover:text-primary transition-colors cursor-pointer font-body">
           {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          {isOpen ? "Sembunyikan Pembahasan" : "Lihat Pembahasan"}
+          {isOpen ? uiText.hideExplanation : uiText.showExplanation}
         </button>
         {isOpen && (
           <div className="mt-4 space-y-2">
             {/* ─── Jawaban ─── */}
             <div className="px-4 py-3 rounded-xl border-2 border-emerald-400/60 bg-emerald-950/40 shadow-lg shadow-emerald-900/20 mb-2.5">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-300 mb-1.5">Jawaban</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-300 mb-1.5">{uiText.answer}</div>
               {soal.correctAnswer && (
                 <div className="font-body text-sm text-emerald-50 font-bold">
-                  <MathText text={Array.isArray(soal.correctAnswer) ? soal.correctAnswer.join(", ") : soal.correctAnswer} />
+                  <MathText text={easy?.correctAnswer ?? (Array.isArray(soal.correctAnswer) ? soal.correctAnswer.join(", ") : soal.correctAnswer)} />
                 </div>
               )}
               {soal.statements && (
                 <div className="flex flex-wrap gap-1.5 mt-1">
                   {soal.statements.map((s, i) => (
                     <span key={i} className={`text-xs px-2 py-0.5 rounded font-body font-semibold ${s.isCorrect ? "bg-emerald-500/20 text-emerald-200" : "bg-rose-500/20 text-rose-300"}`}>
-                      ({i+1}) {s.isCorrect ? "✓ Benar" : "✗ Salah"}
+                      ({i+1}) {s.isCorrect ? `✓ ${uiText.trueLabel}` : `✗ ${uiText.falseLabel}`}
                     </span>
                   ))}
                 </div>
@@ -1509,16 +1520,16 @@ const SoalCard = ({ soal }: { soal: Question }) => {
             </div>
             {/* ─── Konsep & Trik ─── */}
             <div className="px-4 py-3 rounded-xl border-2 border-violet-400/55 shadow-lg shadow-violet-900/20 mb-2.5" style={{background:"linear-gradient(135deg,rgba(139,92,246,0.16) 0%,rgba(124,58,237,0.10) 100%)"}}>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-violet-300 mb-1.5">Konsep &amp; Trik</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-violet-300 mb-1.5">{uiText.concept}</div>
               <div className="font-body text-xs text-violet-50/90 leading-relaxed">
-                <MathText text={soal.explanation.concept} />
+                <MathText text={easy?.genericConcept ?? soal.explanation.concept} />
               </div>
             </div>
             {/* ─── Step by Step ─── */}
             <div className="px-4 py-3 rounded-xl border-2 border-cyan-400/55 shadow-lg shadow-cyan-900/20 mb-2.5" style={{background:"linear-gradient(135deg,rgba(34,211,238,0.12) 0%,rgba(59,130,246,0.10) 100%)"}}>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">Step by Step Penyelesaian</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">{uiText.steps}</div>
               <div className="space-y-1.5">
-                {soal.explanation.steps.map((step, si) => (
+                {(easy?.genericSteps ?? soal.explanation.steps).map((step, si) => (
                   <div key={si} className="flex gap-2 items-start">
                     <span className="flex-shrink-0 w-5 h-5 rounded-full bg-cyan-400/20 text-cyan-300 text-[10px] font-bold flex items-center justify-center mt-0.5">{si + 1}</span>
                     <p className="text-xs text-cyan-50/90 font-body leading-relaxed"><MathText text={step} /></p>
@@ -1528,18 +1539,18 @@ const SoalCard = ({ soal }: { soal: Question }) => {
             </div>
             {/* ─── Tips ─── */}
             <div className="px-4 py-3 rounded-xl border-2 border-amber-400/55 shadow-lg shadow-amber-900/20 mb-2.5" style={{background:"linear-gradient(135deg,rgba(251,191,36,0.14) 0%,rgba(245,158,11,0.10) 100%)"}}>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-1.5">Tips</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-1.5">{uiText.tips}</div>
               <div className="font-body text-xs text-amber-50/90 leading-relaxed">
-                {soal.explanation.formula ? <MathText text={soal.explanation.formula} /> : "Kuasai konsep utama dan latih langkah penyelesaian secara berurutan. Verifikasi jawaban dengan substitusi kembali ke soal."}
+                {easy ? <MathText text={uiText.genericTip} /> : (soal.explanation.formula ? <MathText text={soal.explanation.formula} /> : "Kuasai konsep utama dan latih langkah penyelesaian secara berurutan. Verifikasi jawaban dengan substitusi kembali ke soal.")}
               </div>
             </div>
             {/* ─── Kesimpulan ─── */}
             <div className="px-4 py-3 rounded-xl border-2 border-rose-400/55 shadow-lg shadow-rose-900/20" style={{background:"linear-gradient(135deg,rgba(244,63,94,0.14) 0%,rgba(236,72,153,0.10) 100%)"}}>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-rose-300 mb-1.5">Kesimpulan</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-rose-300 mb-1.5">{uiText.conclusion}</div>
               <div className="font-body text-xs text-rose-50/90 leading-relaxed font-medium">
-                Jadi, jawaban yang tepat adalah{" "}
+                {uiText.conclusionPrefix}{" "}
                 <span className="font-bold text-rose-200">
-                  {soal.correctAnswer ? <MathText text={Array.isArray(soal.correctAnswer) ? soal.correctAnswer.join(", ") : soal.correctAnswer} /> : "lihat kunci jawaban di atas"}
+                  {easy ? <MathText text={easy.correctAnswer} /> : soal.correctAnswer ? <MathText text={Array.isArray(soal.correctAnswer) ? soal.correctAnswer.join(", ") : soal.correctAnswer} /> : uiText.conclusionFallback}
                 </span>.
               </div>
             </div>
@@ -1577,6 +1588,8 @@ const TableVisual = ({ table }: { table: TableData }) => (
 
 export default function BankSoalHimpunanPage() {
   const navigate = useNavigate();
+  const { language } = useLanguage();
+  const uiText = pickLang(HIMPUNAN_TRANSLATIONS, language);
   const [filterDifficulty, setFilterDifficulty] = useState<"Semua" | Difficulty>("Semua");
   const [filterType, setFilterType] = useState<"Semua" | QuestionType>("Semua");
   const [showFilter, setShowFilter] = useState(false);
@@ -1605,29 +1618,28 @@ export default function BankSoalHimpunanPage() {
         {/* Header */}
         <div className="text-center mb-8 mt-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-4 font-body">
-            <Grid3X3 className="w-4 h-4" /> Bank Soal Matematika SMP
+            <Grid3X3 className="w-4 h-4" /> {uiText.schoolLabel}
           </div>
           <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-3" style={{ fontFamily: "var(--font-heading)" }}>
-            Bank Soal{" "}
+            {uiText.titlePrefix}{" "}
             <span className="text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #06b6d4, #a855f7)" }}>
-              Himpunan
+              {uiText.titleTopic}
             </span>
           </h1>
           <p className="text-sm text-muted-foreground font-body max-w-xl mx-auto">
-            100 soal terstruktur mencakup UN, ANBK, TKA, HOTS, Kontekstual, dan Literasi Matematika.
-            Dilengkapi diagram Venn SVG interaktif dan pembahasan lengkap.
+            {uiText.subtitle}
           </p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 desktop:grid-cols-3 phone-land:grid-cols-2 gap-3 mb-8">
           {[
-            { label: "Total Soal", value: "100", color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/20" },
-            { label: "Mudah", value: stats.mudah.toString(), color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20" },
-            { label: "Sedang", value: stats.sedang.toString(), color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
-            { label: "Sulit / HOTS", value: stats.sulit.toString(), color: "text-rose-400", bg: "bg-rose-500/10 border-rose-500/20" },
-            { label: "Pilihan Ganda", value: stats.pg.toString(), color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/20" },
-            { label: "MCMA + B/S", value: (stats.mcma + stats.bs).toString(), color: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20" },
+            { label: uiText.total, value: "100", color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/20" },
+            { label: uiText.easy, value: stats.mudah.toString(), color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20" },
+            { label: uiText.medium, value: stats.sedang.toString(), color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20" },
+            { label: uiText.hardHots, value: stats.sulit.toString(), color: "text-rose-400", bg: "bg-rose-500/10 border-rose-500/20" },
+            { label: uiText.pg, value: stats.pg.toString(), color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/20" },
+            { label: uiText.mcma, value: (stats.mcma + stats.bs).toString(), color: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20" },
           ].map((s, i) => (
             <div key={i} className={`rounded-xl border p-3 text-center ${s.bg}`}>
               <p className={`text-xl font-bold ${s.color}`}>{s.value}</p>
@@ -1640,46 +1652,46 @@ export default function BankSoalHimpunanPage() {
         <div className="mb-6">
           <button onClick={() => { playPopSound(); setShowFilter(v => !v); }}
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-card/60 border border-border hover:border-primary/40 transition-all text-sm text-white/70 cursor-pointer font-body mx-auto">
-            <Filter className="w-4 h-4" /> Filter Soal {showFilter ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            <Filter className="w-4 h-4" /> {uiText.filter} {showFilter ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
           {showFilter && (
             <div className="mt-3 p-4 rounded-xl bg-card/60 border border-border space-y-3">
               <div>
-                <p className="text-xs text-white/50 mb-2 font-body">Tingkat Kesulitan:</p>
+                <p className="text-xs text-white/50 mb-2 font-body">{uiText.difficulty}</p>
                 <div className="flex flex-wrap gap-2">
                   {(["Semua", "Mudah", "Sedang", "Sulit"] as const).map(d => (
                     <button key={d} onClick={() => { playPopSound(); setFilterDifficulty(d); }}
                       className={`text-xs px-3 py-1.5 rounded-full border font-body cursor-pointer transition-all ${filterDifficulty === d ? "bg-primary text-white border-primary" : "border-border text-white/50 hover:border-primary/40"}`}>
-                      {d}
+                      {d === "Semua" ? uiText.all : d === "Mudah" ? uiText.easy : d === "Sedang" ? uiText.medium : uiText.hard}
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="text-xs text-white/50 mb-2 font-body">Tipe Soal:</p>
+                <p className="text-xs text-white/50 mb-2 font-body">{uiText.type}</p>
                 <div className="flex flex-wrap gap-2">
                   {(["Semua", "PG", "MCMA", "Benar/Salah"] as const).map(t => (
                     <button key={t} onClick={() => { playPopSound(); setFilterType(t); }}
                       className={`text-xs px-3 py-1.5 rounded-full border font-body cursor-pointer transition-all ${filterType === t ? "bg-primary text-white border-primary" : "border-border text-white/50 hover:border-primary/40"}`}>
-                      {t === "MCMA" ? "PG Kompleks MCMA" : t === "Benar/Salah" ? "PG Kompleks B/S" : t}
+                      {t === "Semua" ? uiText.all : t === "MCMA" ? uiText.mcmaLong : t === "Benar/Salah" ? uiText.trueFalseLong : uiText.pg}
                     </button>
                   ))}
                 </div>
               </div>
-              <p className="text-xs text-white/40 font-body">Menampilkan {filtered.length} dari {soalHimpunan.length} soal</p>
+              <p className="text-xs text-white/40 font-body">{uiText.showing} {filtered.length} {uiText.of} {soalHimpunan.length} {uiText.questions}</p>
             </div>
           )}
         </div>
 
         {/* Soal List */}
         <div className="space-y-4">
-          {filtered.map(soal => <SoalCard key={soal.id} soal={soal} />)}
+          {filtered.map(soal => <SoalCard key={soal.id} soal={soal} uiText={uiText} />)}
         </div>
 
         <div className="mt-10 text-center">
           <button onClick={() => { playPopSound(); navigate("/bank-soal"); }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body">
-            ← Kembali ke Bank Soal
+            ← {uiText.back}
           </button>
         </div>
       </div>

@@ -6,15 +6,51 @@ import { BookOpen, GraduationCap } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 
 const topicsKelas8 = [
-  { label: "POLA BILANGAN", path: "/tugas-latihan-mandiri/pola-bilangan", soal: 50 },
-  { label: "KOORDINAT KARTESIUS", path: "/tugas-latihan-mandiri/koordinat-cartesius", soal: 55 },
-  { label: "RELASI DAN FUNGSI", path: "/tugas-latihan-mandiri/relasi-dan-fungsi", soal: 200 },
-  { label: "SISTEM PERSAMAAN LINEAR DUA VARIABEL", path: "/tugas-latihan-mandiri/spldv", soal: 128 },
-  { label: "PERSAMAAN GARIS LURUS", path: "/tugas-latihan-mandiri/persamaan-garis-lurus", soal: 200 },
-  { label: "TEOREMA PYTHAGORAS", path: "/tugas-latihan-mandiri/teorema-pythagoras", soal: 240 },
-  { label: "LINGKARAN", path: "/tugas-latihan-mandiri/lingkaran", soal: 240 },
-  { label: "GARIS SINGGUNG LINGKARAN (PENGAYAAN)", path: "/tugas-latihan-mandiri/garis-singgung-lingkaran", soal: 200 },
-  { label: "BANGUN RUANG SISI DATAR", path: "/tugas-latihan-mandiri/bangun-ruang-sisi-datar", soal: 80 },
+  {
+    labelKey: "materiMatematika.topics.kelas8.polaBilangan",
+    path: "/tugas-latihan-mandiri/pola-bilangan",
+    soal: 50,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.koordinatKartesius",
+    path: "/tugas-latihan-mandiri/koordinat-cartesius",
+    soal: 55,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.relasiFungsi",
+    path: "/tugas-latihan-mandiri/relasi-dan-fungsi",
+    soal: 200,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.spldv",
+    path: "/tugas-latihan-mandiri/spldv",
+    soal: 128,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.persamaanGarisLurus",
+    path: "/tugas-latihan-mandiri/persamaan-garis-lurus",
+    soal: 200,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.teoremaPythagoras",
+    path: "/tugas-latihan-mandiri/teorema-pythagoras",
+    soal: 240,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.lingkaran",
+    path: "/tugas-latihan-mandiri/lingkaran",
+    soal: 240,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.garisSinggungLingkaran",
+    path: "/tugas-latihan-mandiri/garis-singgung-lingkaran",
+    soal: 200,
+  },
+  {
+    labelKey: "materiMatematika.topics.kelas8.bangunRuangSisiDatar",
+    path: "/tugas-latihan-mandiri/bangun-ruang-sisi-datar",
+    soal: 80,
+  },
 ];
 
 const TugasLatihanMandiriKelas8Page = () => {
@@ -28,16 +64,16 @@ const TugasLatihanMandiriKelas8Page = () => {
       <div className="relative z-10 max-w-3xl w-full px-4 py-10">
         <GraduationCap className="w-12 h-12 text-accent mx-auto mb-4" />
         <h1 className="font-display text-2xl md:text-3xl font-bold text-primary text-glow-cyan mb-2 text-center">
-          {t('practice.title')}
+          {t("practice.title")}
         </h1>
         <p className="text-white/60 text-sm text-center mb-8 font-body">
-          {t('practice.selectTopic')}
+          {t("practice.selectTopic")}
         </p>
 
         <div className="flex flex-col gap-3 animate-slide-up">
           {topicsKelas8.map((topic, i) => (
             <button
-              key={topic.label}
+              key={topic.labelKey}
               onClick={() => {
                 playPopSound();
                 navigate(topic.path);
@@ -48,18 +84,25 @@ const TugasLatihanMandiriKelas8Page = () => {
               style={{ animationDelay: `${i * 0.03}s` }}
             >
               <BookOpen className="w-5 h-5 text-accent shrink-0 group-hover:scale-110 transition-transform" />
-              <span className="font-body text-sm text-white flex-1">{topic.label}</span>
-              <span className="text-xs text-accent font-display shrink-0">{t('practice.openButton')}</span>
+              <span className="font-body text-sm text-white flex-1">
+                {t(topic.labelKey)}
+              </span>
+              <span className="text-xs text-accent font-display shrink-0">
+                {t("practice.openButton")}
+              </span>
             </button>
           ))}
         </div>
 
         <div className="mt-8 text-center">
           <button
-            onClick={() => { playPopSound(); navigate("/tugas-latihan-mandiri"); }}
+            onClick={() => {
+              playPopSound();
+              navigate("/tugas-latihan-mandiri");
+            }}
             className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer font-body"
           >
-            {t('practice.backToPractice')}
+            {t("practice.backToPractice")}
           </button>
         </div>
       </div>

@@ -590,11 +590,22 @@
     }
   },
   "practice": {
+    "title": "ЗАДАНИЯ ДЛЯ САМОСТОЯТЕЛЬНОЙ РАБОТЫ",
+    "selectTopic": "Выберите тему для начала практики",
+    "openButton": "ОТКРЫТЬ",
+    "backToPractice": "Назад к заданиям для самостоятельной практики",
     "breadcrumb": "Задания для самостоятельной практики",
     "suffixSoal": "заданий",
     "enrichmentNote": "📝 Дополнительные материалы",
     "backToGrade7": "← Ко всем темам",
     "grade7Label": "7 класс",
+    "bilanganBulat": {
+      "pageSubtitle": "7 класс · Целые числа · Самостоятельная практика",
+      "backTo": "← Назад к целым числам",
+      "pageTitles": {
+        "kpkFpb": "НОК И НОД"
+      }
+    },
     "aljabar": {
       "pengertianUnsur": {
         "titleLine1": "ПОНЯТИЯ И ЭЛЕМЕНТЫ",

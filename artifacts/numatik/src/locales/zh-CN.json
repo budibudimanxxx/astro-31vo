@@ -590,11 +590,22 @@
     }
   },
   "practice": {
+    "title": "自主练习任务",
+    "selectTopic": "选择一个主题开始练习",
+    "openButton": "打开",
+    "backToPractice": "返回自主练习任务",
     "breadcrumb": "自主练习",
     "suffixSoal": "题",
     "enrichmentNote": "📝 拓展说明",
     "backToGrade7": "← 返回所有主题",
     "grade7Label": "七年级",
+    "bilanganBulat": {
+      "pageSubtitle": "七年级 · 整数 · 自主练习",
+      "backTo": "← 返回整数",
+      "pageTitles": {
+        "kpkFpb": "最小公倍数和最大公因数"
+      }
+    },
     "aljabar": {
       "pengertianUnsur": {
         "titleLine1": "代数式的概念与",

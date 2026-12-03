@@ -5,7 +5,8 @@ import PageNavigation from "@/components/PageNavigation";
 import { BookOpen, ChevronDown, ChevronUp, Lightbulb, Calculator, Target, Sparkles, List } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
 import { useTheme } from "@/contexts/ThemeContext";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 import "katex/dist/katex.min.css";
 import { InlineMath, BlockMath } from "react-katex";
 
@@ -17,11 +18,17 @@ const NumberLineSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
   const numFill = lightMode ? "var(--text-primary)" : "#FFE57F";
   const labelFill = lightMode ? "var(--text-secondary)" : "#FFD700";
 
-  const negLabel = language === "en" ? "← negative" : language === "ja" ? "← 負" : "← negatif";
-  const posLabel = language === "en" ? "positive →" : language === "ja" ? "正 →" : "positif →";
+  const labels = pickLang({
+    id: { negative: "← negatif", positive: "positif →", ariaLabel: "Garis bilangan dari −5 hingga 5; bilangan negatif di kiri dan positif di kanan" },
+    en: { negative: "← negative", positive: "positive →", ariaLabel: "Number line from −5 to 5; negative numbers are on the left and positive numbers are on the right" },
+    "ms-MY": { negative: "← negatif", positive: "positif →", ariaLabel: "Garis nombor dari −5 hingga 5; nombor negatif di kiri dan nombor positif di kanan" },
+    ja: { negative: "← 負", positive: "正 →", ariaLabel: "−5から5までの数直線。負の数は左、正の数は右です" },
+    "zh-CN": { negative: "← 负数", positive: "正数 →", ariaLabel: "从 −5 到 5 的数轴；负数在左侧，正数在右侧" },
+    ru: { negative: "← отрицательные", positive: "положительные →", ariaLabel: "Числовая прямая от −5 до 5: отрицательные числа слева, положительные справа" },
+  } satisfies Record<Language, { negative: string; positive: string; ariaLabel: string }>, language);
 
   return (
-    <svg viewBox="0 0 620 88" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 620 88" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={labels.ariaLabel}>
       <defs>
         <marker id="arr-r" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
           <polygon points="0 0, 9 3.5, 0 7" fill="#FFD700" />
@@ -57,8 +64,8 @@ const NumberLineSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
           </g>
         );
       })}
-      <text x="58"  y="83" style={{ fill: labelFill }} fontSize="10" fontFamily="sans-serif" opacity="0.65">{negLabel}</text>
-      <text x="475" y="83" style={{ fill: labelFill }} fontSize="10" fontFamily="sans-serif" opacity="0.65">{posLabel}</text>
+      <text x="58"  y="83" style={{ fill: labelFill }} fontSize="10" fontFamily="sans-serif" opacity="0.65">{labels.negative}</text>
+      <text x="475" y="83" style={{ fill: labelFill }} fontSize="10" fontFamily="sans-serif" opacity="0.65">{labels.positive}</text>
     </svg>
   );
 };
@@ -66,6 +73,73 @@ const NumberLineSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
 /* ── Demo Arah: positif=kanan, negatif=kiri ────────────────── */
 const DirectionDemoSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
   const { language } = useLanguage();
+  const labels = pickLang({
+    id: {
+      stepPlus: (step: number) => `Langkah +${step} · dari ${step - 1} ke ${step}`,
+      positiveResult: "0 + 4 = 4  ✓  Positif → bergerak ke KANAN →",
+      negativeIntro: "Sekarang dengan bilangan negatif...",
+      stepMinus: (step: number, from: number, to: number) => `Langkah −${step} · dari ${from} ke ${to}`,
+      negativeResult: "0 + (−4) = −4  ✓  Negatif → bergerak ke KIRI ←",
+      ariaLabel: "Animasi garis bilangan yang menunjukkan penjumlahan bilangan positif dan negatif",
+      left: "← KIRI", leftSub: "(negatif)", right: "KANAN →", rightSub: "(positif)",
+    },
+    en: {
+      stepPlus: (step: number) => `Step +${step} · from ${step - 1} to ${step}`,
+      positiveResult: "0 + 4 = 4  ✓  Positive → moves to the RIGHT →",
+      negativeIntro: "Now with a negative number...",
+      stepMinus: (step: number, from: number, to: number) => `Step −${step} · from ${from} to ${to}`,
+      negativeResult: "0 + (−4) = −4  ✓  Negative → moves to the LEFT ←",
+      ariaLabel: "Number line animation showing addition with positive and negative numbers",
+      left: "← LEFT", leftSub: "(negative)", right: "RIGHT →", rightSub: "(positive)",
+    },
+    "ms-MY": {
+      stepPlus: (step: number) => `Langkah +${step} · dari ${step - 1} ke ${step}`,
+      positiveResult: "0 + 4 = 4  ✓  Positif → bergerak ke KANAN →",
+      negativeIntro: "Sekarang dengan nombor negatif...",
+      stepMinus: (step: number, from: number, to: number) => `Langkah −${step} · dari ${from} ke ${to}`,
+      negativeResult: "0 + (−4) = −4  ✓  Negatif → bergerak ke KIRI ←",
+      ariaLabel: "Animasi garis nombor yang menunjukkan operasi tambah dengan nombor positif dan negatif",
+      left: "← KIRI", leftSub: "(negatif)", right: "KANAN →", rightSub: "(positif)",
+    },
+    ja: {
+      stepPlus: (step: number) => `ステップ +${step} · ${step - 1} から ${step} へ`,
+      positiveResult: "0 + 4 = 4  ✓  正の数 → 右へ移動 →",
+      negativeIntro: "次は負の数で...",
+      stepMinus: (step: number, from: number, to: number) => `ステップ −${step} · ${from} から ${to} へ`,
+      negativeResult: "0 + (−4) = −4  ✓  負の数 → 左へ移動 ←",
+      ariaLabel: "正の数と負の数の足し算を示す数直線アニメーション",
+      left: "← 左", leftSub: "（負）", right: "右 →", rightSub: "（正）",
+    },
+    "zh-CN": {
+      stepPlus: (step: number) => `步骤 +${step} · 从 ${step - 1} 到 ${step}`,
+      positiveResult: "0 + 4 = 4  ✓  正数 → 向右移动 →",
+      negativeIntro: "现在换成负数……",
+      stepMinus: (step: number, from: number, to: number) => `步骤 −${step} · 从 ${from} 到 ${to}`,
+      negativeResult: "0 + (−4) = −4  ✓  负数 → 向左移动 ←",
+      ariaLabel: "展示正数和负数加法的数轴动画",
+      left: "← 左", leftSub: "（负数）", right: "右 →", rightSub: "（正数）",
+    },
+    ru: {
+      stepPlus: (step: number) => `Шаг +${step} · от ${step - 1} до ${step}`,
+      positiveResult: "0 + 4 = 4  ✓  Положительное число → движение ВПРАВО →",
+      negativeIntro: "Теперь рассмотрим отрицательное число...",
+      stepMinus: (step: number, from: number, to: number) => `Шаг −${step} · от ${from} до ${to}`,
+      negativeResult: "0 + (−4) = −4  ✓  Отрицательное число → движение ВЛЕВО ←",
+      ariaLabel: "Анимация на числовой прямой, показывающая сложение положительных и отрицательных чисел",
+      left: "← ВЛЕВО", leftSub: "(отрицательное)", right: "ВПРАВО →", rightSub: "(положительное)",
+    },
+  } satisfies Record<Language, {
+    stepPlus: (step: number) => string;
+    positiveResult: string;
+    negativeIntro: string;
+    stepMinus: (step: number, from: number, to: number) => string;
+    negativeResult: string;
+    ariaLabel: string;
+    left: string;
+    leftSub: string;
+    right: string;
+    rightSub: string;
+  }>, language);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -95,31 +169,11 @@ const DirectionDemoSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
 
   const statusText =
     step === 0  ? "" :
-    step <= 4   ? (
-      language === "en" ? `Step +${step} · from ${step - 1} to ${step}` :
-      language === "ja" ? `ステップ +${step} · ${step - 1} から ${step} へ` :
-      `Langkah +${step} · dari ${step - 1} ke ${step}`
-    ) :
-    step === 5  ? (
-      language === "en" ? "0 + 4 = 4  ✓  Positive → moves to the RIGHT →" :
-      language === "ja" ? "0 + 4 = 4  ✓  正の数 → 右へ移動 →" :
-      "0 + 4 = 4  ✓  Positif → bergerak ke KANAN →"
-    ) :
-    step === 6  ? (
-      language === "en" ? "Now with a negative number..." :
-      language === "ja" ? "次は負の数で..." :
-      "Sekarang dengan bilangan negatif..."
-    ) :
-    step <= 10  ? (
-      language === "en" ? `Step −${step - 6} · from ${step === 7 ? 0 : -(step - 7)} to ${-(step - 6)}` :
-      language === "ja" ? `ステップ −${step - 6} · ${step === 7 ? 0 : -(step - 7)} から ${-(step - 6)} へ` :
-      `Langkah −${step - 6} · dari ${step === 7 ? 0 : -(step - 7)} ke ${-(step - 6)}`
-    ) :
-    step === 11 ? (
-      language === "en" ? "0 + (−4) = −4  ✓  Negative → moves to the LEFT ←" :
-      language === "ja" ? "0 + (−4) = −4  ✓  負の数 → 左へ移動 ←" :
-      "0 + (−4) = −4  ✓  Negatif → bergerak ke KIRI ←"
-    ) :
+    step <= 4   ? labels.stepPlus(step) :
+    step === 5  ? labels.positiveResult :
+    step === 6  ? labels.negativeIntro :
+    step <= 10  ? labels.stepMinus(step - 6, step === 7 ? 0 : -(step - 7), -(step - 6)) :
+    step === 11 ? labels.negativeResult :
     "";
 
   const statusColor =
@@ -129,13 +183,8 @@ const DirectionDemoSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
     step >= 1   ? "#4ade80" :
     "var(--text-primary)";
 
-  const leftLabel    = language === "en" ? "← LEFT" : language === "ja" ? "← 左" : "← KIRI";
-  const leftSubLabel = language === "en" ? "(negative)" : language === "ja" ? "（負）" : "(negatif)";
-  const rightLabel    = language === "en" ? "RIGHT →" : language === "ja" ? "右 →" : "KANAN →";
-  const rightSubLabel = language === "en" ? "(positive)" : language === "ja" ? "（正）" : "(positif)";
-
   return (
-    <svg viewBox="0 0 640 152" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 640 152" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={labels.ariaLabel}>
       <defs>
         <marker id="dird-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
           <polygon points="0 0,8 3,0 6" fill="#FFD700"/>
@@ -151,10 +200,10 @@ const DirectionDemoSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
         </marker>
       </defs>
 
-      <text x="14" y="15" style={{ fill: lightMode ? "var(--text-secondary)" : "#f87171" }} fontSize="10" fontFamily="sans-serif" fontWeight="bold">{leftLabel}</text>
-      <text x="14" y="27" style={{ fill: lightMode ? "var(--text-secondary)" : "#f87171" }} fontSize="9"  fontFamily="sans-serif" opacity="0.8">{leftSubLabel}</text>
-      <text x="626" y="15" style={{ fill: lightMode ? "var(--text-secondary)" : "#4ade80" }} fontSize="10" fontFamily="sans-serif" fontWeight="bold" textAnchor="end">{rightLabel}</text>
-      <text x="626" y="27" style={{ fill: lightMode ? "var(--text-secondary)" : "#4ade80" }} fontSize="9"  fontFamily="sans-serif" opacity="0.8" textAnchor="end">{rightSubLabel}</text>
+      <text x="14" y="15" style={{ fill: lightMode ? "var(--text-secondary)" : "#f87171" }} fontSize="10" fontFamily="sans-serif" fontWeight="bold">{labels.left}</text>
+      <text x="14" y="27" style={{ fill: lightMode ? "var(--text-secondary)" : "#f87171" }} fontSize="9"  fontFamily="sans-serif" opacity="0.8">{labels.leftSub}</text>
+      <text x="626" y="15" style={{ fill: lightMode ? "var(--text-secondary)" : "#4ade80" }} fontSize="10" fontFamily="sans-serif" fontWeight="bold" textAnchor="end">{labels.right}</text>
+      <text x="626" y="27" style={{ fill: lightMode ? "var(--text-secondary)" : "#4ade80" }} fontSize="9"  fontFamily="sans-serif" opacity="0.8" textAnchor="end">{labels.rightSub}</text>
 
       {isPhaseRight && (
         <text x="320" y="22" textAnchor="middle" fill="#4ade8099" fontSize="11" fontFamily="sans-serif" fontWeight="bold">
@@ -246,6 +295,63 @@ const DirectionDemoSVG = ({ lightMode = false }: { lightMode?: boolean }) => {
 /* ── Animasi bertahap: 8 + (−3) = 5 ──────────────────────── */
 const NumberLineContoh1SVG = () => {
   const { language } = useLanguage();
+  const labels = pickLang({
+    id: {
+      ready: "Siap...",
+      stepPlus: (step: number) => `Langkah +${step} · dari ${step - 1} ke ${step}`,
+      turningPoint: "Sudah di 8 · sekarang mundur −3...",
+      stepMinus: (step: number, from: number, to: number) => `Langkah −${step} · dari ${from} ke ${to}`,
+      result: "Hasil: 8 + (−3) = 5  ✓",
+      ariaLabel: "Animasi garis bilangan untuk 8 + (−3) = 5",
+    },
+    en: {
+      ready: "Ready...",
+      stepPlus: (step: number) => `Step +${step} · from ${step - 1} to ${step}`,
+      turningPoint: "At 8 · now stepping back −3...",
+      stepMinus: (step: number, from: number, to: number) => `Step −${step} · from ${from} to ${to}`,
+      result: "Result: 8 + (−3) = 5  ✓",
+      ariaLabel: "Number line animation for 8 + (−3) = 5",
+    },
+    "ms-MY": {
+      ready: "Sedia...",
+      stepPlus: (step: number) => `Langkah +${step} · dari ${step - 1} ke ${step}`,
+      turningPoint: "Sudah di 8 · kini berundur −3...",
+      stepMinus: (step: number, from: number, to: number) => `Langkah −${step} · dari ${from} ke ${to}`,
+      result: "Hasil: 8 + (−3) = 5  ✓",
+      ariaLabel: "Animasi garis nombor untuk 8 + (−3) = 5",
+    },
+    ja: {
+      ready: "準備完了...",
+      stepPlus: (step: number) => `ステップ +${step} · ${step - 1} から ${step} へ`,
+      turningPoint: "8 に到達 · −3 戻る...",
+      stepMinus: (step: number, from: number, to: number) => `ステップ −${step} · ${from} から ${to} へ`,
+      result: "結果: 8 + (−3) = 5  ✓",
+      ariaLabel: "8 + (−3) = 5 の数直線アニメーション",
+    },
+    "zh-CN": {
+      ready: "准备就绪……",
+      stepPlus: (step: number) => `步骤 +${step} · 从 ${step - 1} 到 ${step}`,
+      turningPoint: "到达 8 · 现在向后移动 −3……",
+      stepMinus: (step: number, from: number, to: number) => `步骤 −${step} · 从 ${from} 到 ${to}`,
+      result: "结果：8 + (−3) = 5  ✓",
+      ariaLabel: "8 + (−3) = 5 的数轴动画",
+    },
+    ru: {
+      ready: "Готово...",
+      stepPlus: (step: number) => `Шаг +${step} · от ${step - 1} до ${step}`,
+      turningPoint: "Дошли до 8 · теперь возвращаемся на −3...",
+      stepMinus: (step: number, from: number, to: number) => `Шаг −${step} · от ${from} до ${to}`,
+      result: "Результат: 8 + (−3) = 5  ✓",
+      ariaLabel: "Анимация на числовой прямой для примера 8 + (−3) = 5",
+    },
+  } satisfies Record<Language, {
+    ready: string;
+    stepPlus: (step: number) => string;
+    turningPoint: string;
+    stepMinus: (step: number, from: number, to: number) => string;
+    result: string;
+    ariaLabel: string;
+  }>, language);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -268,23 +374,11 @@ const NumberLineContoh1SVG = () => {
   const showResult = step >= 12;
 
   const statusText =
-    step === 0  ? (language === "en" ? "Ready..." : language === "ja" ? "準備完了..." : "Siap...") :
-    step <= 8   ? (
-      language === "en" ? `Step +${step} · from ${step - 1} to ${step}` :
-      language === "ja" ? `ステップ +${step} · ${step - 1} から ${step} へ` :
-      `Langkah +${step} · dari ${step - 1} ke ${step}`
-    ) :
-    step === 9  ? (
-      language === "en" ? "At 8 · now stepping back −3..." :
-      language === "ja" ? "8 に到達 · −3 戻る..." :
-      "Sudah di 8 · sekarang mundur −3..."
-    ) :
-    step <= 12  ? (
-      language === "en" ? `Step −${step - 9} · from ${8 - (step - 10)} to ${7 - (step - 10)}` :
-      language === "ja" ? `ステップ −${step - 9} · ${8 - (step - 10)} から ${7 - (step - 10)} へ` :
-      `Langkah −${step - 9} · dari ${8 - (step - 10)} ke ${7 - (step - 10)}`
-    ) :
-    (language === "en" ? "Result: 8 + (−3) = 5  ✓" : language === "ja" ? "結果: 8 + (−3) = 5  ✓" : "Hasil: 8 + (−3) = 5  ✓");
+    step === 0  ? labels.ready :
+    step <= 8   ? labels.stepPlus(step) :
+    step === 9  ? labels.turningPoint :
+    step <= 12  ? labels.stepMinus(step - 9, 8 - (step - 10), 7 - (step - 10)) :
+    labels.result;
 
   const statusColor =
     step >= 13 ? "#67e8f9" :
@@ -292,7 +386,7 @@ const NumberLineContoh1SVG = () => {
     "#4ade80";
 
   return (
-    <svg viewBox="0 0 640 136" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 640 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={labels.ariaLabel}>
       <defs>
         <marker id="nl2-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
           <polygon points="0 0,8 3,0 6" fill="#FFD700"/>
@@ -465,38 +559,91 @@ const InteraktifPenjumlahan = ({ lightMode = false }: { lightMode?: boolean }) =
   const isDone = phase === "done";
   const resultEmoji = isDone ? (b === 0 ? "😐" : b > 0 ? "🎉" : "🔄") : "";
 
-  const lbl = {
-    header: language === "en" ? "Interactive Number Line Calculator"
-           : language === "ja" ? "インタラクティブ数直線計算機"
-           : "Kalkulator Interaktif Garis Bilangan",
-    num1: language === "en" ? "Number 1" : language === "ja" ? "数 1" : "Bilangan ke-1",
-    num2: language === "en" ? "Number 2" : language === "ja" ? "数 2" : "Bilangan ke-2",
-    result: language === "en" ? "Result" : language === "ja" ? "結果" : "Hasil",
-    enterNums: language === "en" ? "Enter numbers to see the number line"
-             : language === "ja" ? "数字を入力して数直線を表示"
-             : "Masukkan angka untuk melihat garis bilangan",
-    enterNum2: language === "en" ? `Purple dot = ${a} · enter the second number`
-             : language === "ja" ? `紫の点 = ${a} · 2番目の数字を入力`
-             : `Titik merah = ${a} · masukkan bilangan ke-2`,
-    ready: language === "en" ? "Ready! Click Operate to see the arc animation"
-         : language === "ja" ? "準備完了！「操作する」をクリックしてアニメーションを見よう"
-         : "Siap! Klik Operasikan untuk melihat animasi busur",
-    stepping: language === "en" ? `Stepping... ${animStep} of ${steps} step(s)`
-            : language === "ja" ? `ステップ中... ${animStep} / ${steps} ステップ`
-            : `Melangkah... ${animStep} dari ${steps} langkah`,
-    done: `${a} + (${b}) = ${result} ${resultEmoji}`,
-    hintPos: language === "en" ? `Second number is positive → blue arcs move RIGHT by ${steps} step(s)`
-           : language === "ja" ? `2番目の数が正 → 青い弧が右に ${steps} ステップ移動`
-           : `Bilangan ke-2 positif → busur biru bergerak ke KANAN sejauh ${steps} langkah`,
-    hintNeg: language === "en" ? `Second number is negative → red arcs move LEFT by ${steps} step(s)`
-           : language === "ja" ? `2番目の数が負 → 赤い弧が左に ${steps} ステップ移動`
-           : `Bilangan ke-2 negatif → busur merah bergerak ke KIRI sejauh ${steps} langkah`,
-    btnAnimating: language === "en" ? "⏳ Animating..." : language === "ja" ? "⏳ アニメーション中..." : "⏳ Animasi berjalan...",
-    btnRepeat: language === "en" ? "🔄 Repeat" : language === "ja" ? "🔄 もう一度" : "🔄 Ulangi",
-    btnOperate: language === "en" ? "🚀 Operate" : language === "ja" ? "🚀 操作する" : "🚀 Operasikan",
-    btnReset: "Reset",
-    startLabel: language === "en" ? `start (${a})` : language === "ja" ? `開始 (${a})` : `mulai (${a})`,
-  };
+  const lbl = pickLang({
+    id: {
+      header: "Kalkulator Interaktif Garis Bilangan",
+      num1: "Bilangan ke-1", num2: "Bilangan ke-2", result: "Hasil",
+      enterNums: "Masukkan angka untuk melihat garis bilangan",
+      enterNum2: `Titik ungu = ${a} · masukkan bilangan ke-2`,
+      ready: "Siap! Klik Operasikan untuk melihat animasi busur",
+      stepping: `Melangkah... ${animStep} dari ${steps} langkah`,
+      done: `${a} + (${b}) = ${result} ${resultEmoji}`,
+      hintPos: `Bilangan ke-2 positif → busur biru bergerak ke KANAN sejauh ${steps} langkah`,
+      hintNeg: `Bilangan ke-2 negatif → busur merah bergerak ke KIRI sejauh ${steps} langkah`,
+      btnAnimating: "⏳ Animasi berjalan...", btnRepeat: "🔄 Ulangi", btnOperate: "🚀 Operasikan",
+      btnReset: "Atur Ulang", startLabel: `mulai (${a})`,
+    },
+    en: {
+      header: "Interactive Number Line Calculator",
+      num1: "Number 1", num2: "Number 2", result: "Result",
+      enterNums: "Enter numbers to see the number line",
+      enterNum2: `Purple dot = ${a} · enter the second number`,
+      ready: "Ready! Click Operate to see the arc animation",
+      stepping: `Stepping... ${animStep} of ${steps} step(s)`,
+      done: `${a} + (${b}) = ${result} ${resultEmoji}`,
+      hintPos: `Second number is positive → blue arcs move RIGHT by ${steps} step(s)`,
+      hintNeg: `Second number is negative → red arcs move LEFT by ${steps} step(s)`,
+      btnAnimating: "⏳ Animating...", btnRepeat: "🔄 Repeat", btnOperate: "🚀 Operate",
+      btnReset: "Reset", startLabel: `start (${a})`,
+    },
+    "ms-MY": {
+      header: "Kalkulator Interaktif Garis Nombor",
+      num1: "Nombor 1", num2: "Nombor 2", result: "Hasil",
+      enterNums: "Masukkan nombor untuk melihat garis nombor",
+      enterNum2: `Titik ungu = ${a} · masukkan nombor kedua`,
+      ready: "Sedia! Klik Kendalikan untuk melihat animasi lengkok",
+      stepping: `Melangkah... ${animStep} daripada ${steps} langkah`,
+      done: `${a} + (${b}) = ${result} ${resultEmoji}`,
+      hintPos: `Nombor kedua positif → lengkok biru bergerak ke KANAN sebanyak ${steps} langkah`,
+      hintNeg: `Nombor kedua negatif → lengkok merah bergerak ke KIRI sebanyak ${steps} langkah`,
+      btnAnimating: "⏳ Animasi sedang berjalan...", btnRepeat: "🔄 Ulang",
+      btnOperate: "🚀 Kendalikan", btnReset: "Tetapkan Semula", startLabel: `mula (${a})`,
+    },
+    ja: {
+      header: "インタラクティブ数直線計算機",
+      num1: "数 1", num2: "数 2", result: "結果",
+      enterNums: "数直線を見るには数を入力してください",
+      enterNum2: `紫の点 = ${a} · 2番目の数を入力`,
+      ready: "準備完了！「操作」を押して弧のアニメーションを見ましょう",
+      stepping: `移動中... ${animStep} / ${steps} ステップ`,
+      done: `${a} + (${b}) = ${result} ${resultEmoji}`,
+      hintPos: `2番目の数は正 → 青い弧が右に ${steps} ステップ移動`,
+      hintNeg: `2番目の数は負 → 赤い弧が左に ${steps} ステップ移動`,
+      btnAnimating: "⏳ アニメーション中...", btnRepeat: "🔄 もう一度",
+      btnOperate: "🚀 操作", btnReset: "リセット", startLabel: `開始 (${a})`,
+    },
+    "zh-CN": {
+      header: "交互式数轴计算器",
+      num1: "第一个数", num2: "第二个数", result: "结果",
+      enterNums: "输入数字以查看数轴",
+      enterNum2: `紫色圆点 = ${a} · 输入第二个数`,
+      ready: "准备就绪！点击“开始运算”查看弧线动画",
+      stepping: `移动中……${animStep} / ${steps} 步`,
+      done: `${a} + (${b}) = ${result} ${resultEmoji}`,
+      hintPos: `第二个数为正数 → 蓝色弧线向右移动 ${steps} 步`,
+      hintNeg: `第二个数为负数 → 红色弧线向左移动 ${steps} 步`,
+      btnAnimating: "⏳ 动画播放中……", btnRepeat: "🔄 重复",
+      btnOperate: "🚀 开始运算", btnReset: "重置", startLabel: `起点 (${a})`,
+    },
+    ru: {
+      header: "Интерактивный калькулятор на числовой прямой",
+      num1: "Число 1", num2: "Число 2", result: "Результат",
+      enterNums: "Введите числа, чтобы увидеть числовую прямую",
+      enterNum2: `Фиолетовая точка = ${a} · введите второе число`,
+      ready: "Готово! Нажмите «Выполнить», чтобы увидеть анимацию дуг",
+      stepping: `Движение... ${animStep} из ${steps} шагов`,
+      done: `${a} + (${b}) = ${result} ${resultEmoji}`,
+      hintPos: `Второе число положительное → синие дуги движутся ВПРАВО на ${steps} шагов`,
+      hintNeg: `Второе число отрицательное → красные дуги движутся ВЛЕВО на ${steps} шагов`,
+      btnAnimating: "⏳ Анимация...", btnRepeat: "🔄 Повторить",
+      btnOperate: "🚀 Выполнить", btnReset: "Сбросить", startLabel: `начало (${a})`,
+    },
+  } satisfies Record<Language, {
+    header: string; num1: string; num2: string; result: string; enterNums: string;
+    enterNum2: string; ready: string; stepping: string; done: string; hintPos: string;
+    hintNeg: string; btnAnimating: string; btnRepeat: string; btnOperate: string;
+    btnReset: string; startLabel: string;
+  }>, language);
 
   return (
     <div className={`rounded-2xl border overflow-hidden shadow-xl mb-4 ${lightMode ? "bg-white/80 border-blue-200" : "bg-slate-900/90 border-cyan-500/40"}`}>
@@ -583,7 +730,7 @@ const InteraktifPenjumlahan = ({ lightMode = false }: { lightMode?: boolean }) =
             {phase === "done" && lbl.done}
           </p>
 
-          <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} width="100%" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible" }}>
+          <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} width="100%" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible" }} role="img" aria-label={phase === "animating" ? lbl.stepping : phase === "done" ? lbl.done : !validA ? lbl.enterNums : !validB ? lbl.enterNum2 : lbl.ready}>
             <defs>
               <style>{`
                 @keyframes arcDraw {
@@ -826,6 +973,47 @@ const POLA_ROWS = [
 ];
 
 const PolaPercobaanAnim = ({ lightMode = false }: { lightMode?: boolean }) => {
+  const { language } = useLanguage();
+  const labels = pickLang({
+    id: {
+      heading: "🔍 Perhatikan — apa yang terjadi saat bilangan kedua berkurang 1?",
+      secondStep: "bilangan ke-2 berkurang 1",
+      resultStep: "hasil berkurang 1",
+      ariaLabel: "Pola penjumlahan: saat bilangan kedua berkurang satu, hasilnya juga berkurang satu",
+    },
+    en: {
+      heading: "🔍 Observe — what happens when the second number decreases by 1?",
+      secondStep: "second number decreases by 1",
+      resultStep: "result decreases by 1",
+      ariaLabel: "Addition pattern: when the second number decreases by one, the result also decreases by one",
+    },
+    "ms-MY": {
+      heading: "🔍 Perhatikan — apakah yang berlaku apabila nombor kedua berkurang 1?",
+      secondStep: "nombor kedua berkurang 1",
+      resultStep: "hasil berkurang 1",
+      ariaLabel: "Pola tambah: apabila nombor kedua berkurang satu, hasilnya juga berkurang satu",
+    },
+    ja: {
+      heading: "🔍 注目 — 2番目の数が1減ると、どうなりますか？",
+      secondStep: "2番目の数が1減る",
+      resultStep: "結果が1減る",
+      ariaLabel: "足し算の規則：2番目の数が1減ると、結果も1減ります",
+    },
+    "zh-CN": {
+      heading: "🔍 请观察——第二个数减少 1 时会发生什么？",
+      secondStep: "第二个数减少 1",
+      resultStep: "结果减少 1",
+      ariaLabel: "加法规律：第二个数减少 1，结果也减少 1",
+    },
+    ru: {
+      heading: "🔍 Обратите внимание: что происходит, когда второе число уменьшается на 1?",
+      secondStep: "второе число уменьшается на 1",
+      resultStep: "результат уменьшается на 1",
+      ariaLabel: "Закономерность сложения: если второе число уменьшается на единицу, результат тоже уменьшается на единицу",
+    },
+  } satisfies Record<Language, {
+    heading: string; secondStep: string; resultStep: string; ariaLabel: string;
+  }>, language);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -853,10 +1041,10 @@ const PolaPercobaanAnim = ({ lightMode = false }: { lightMode?: boolean }) => {
   return (
     <div className={`rounded-xl border p-4 mb-4 ${lightMode ? "border-border bg-card" : "border-indigo-500/30 bg-slate-900/70"}`}>
       <p className={`text-xs font-body mb-2 text-center font-semibold ${lightMode ? "text-indigo-700" : "text-indigo-300/80"}`}>
-        🔍 Perhatikan — apa yang terjadi saat bilangan kedua berkurang 1?
+        {labels.heading}
       </p>
       <div className="flex justify-center overflow-x-auto">
-        <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} width="100%" style={{ maxWidth: SVG_W, display: "block" }}>
+        <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} width="100%" style={{ maxWidth: SVG_W, display: "block" }} role="img" aria-label={labels.ariaLabel}>
           <defs>
             <style>{`
               @keyframes arcAppearL {
@@ -929,11 +1117,11 @@ const PolaPercobaanAnim = ({ lightMode = false }: { lightMode?: boolean }) => {
       <div className="flex justify-center gap-6 mt-1 text-xs font-body">
         <span className={`flex items-center gap-1 ${lightMode ? "text-indigo-700" : "text-indigo-300"}`}>
           <svg width="18" height="8"><path d="M 0 4 Q 9 0 18 4" fill="none" stroke="#818cf8" strokeWidth="2"/></svg>
-          bilangan ke-2 berkurang 1
+          {labels.secondStep}
         </span>
         <span className={`flex items-center gap-1 ${lightMode ? "text-emerald-700" : "text-emerald-300"}`}>
           <svg width="18" height="8"><path d="M 0 4 Q 9 0 18 4" fill="none" stroke="#34d399" strokeWidth="2"/></svg>
-          hasil berkurang 1
+          {labels.resultStep}
         </span>
       </div>
     </div>
@@ -1048,7 +1236,7 @@ const PenjumlahanBilanganBulatPage = () => {
       ex3S3: "Langkah 3:",
       ex3S3Body: "Hitung hasil:",
       ex3Calc: "Karena 41 > 17 dan 41 bertanda positif:",
-      katexEx3: "\\text{Suhu administrasi} = -17 + 41",
+      katexEx3: "-17 + 41",
       ex3Conclusion: "Jadi, suhu di ruang administrasi adalah",
       ex4Q: "Tentukan nilai",
       ex4QEnd: "pada persamaan berikut:",
@@ -1261,7 +1449,7 @@ const PenjumlahanBilanganBulatPage = () => {
       ex3S3: "Step 3:",
       ex3S3Body: "Calculate the result:",
       ex3Calc: "Since 41 > 17 and 41 is positive:",
-      katexEx3: "\\text{Admin temp} = -17 + 41",
+      katexEx3: "-17 + 41",
       ex3Conclusion: "Therefore, the temperature in the administration room is",
       ex4Q: "Find the value of",
       ex4QEnd: "in the following equations:",
@@ -1474,7 +1662,7 @@ const PenjumlahanBilanganBulatPage = () => {
       ex3S3: "手順 3：",
       ex3S3Body: "計算する：",
       ex3Calc: "41 > 17 で 41 は正の数なので：",
-      katexEx3: "\\text{管理室} = -17 + 41",
+      katexEx3: "-17 + 41",
       ex3Conclusion: "よって、管理室の温度は",
       ex4Q: "次の方程式で",
       ex4QEnd: "の値を求めよ：",
@@ -1596,7 +1784,14 @@ const PenjumlahanBilanganBulatPage = () => {
     },
   };
 
-  const c = translations[language as keyof typeof translations] ?? translations.id;
+  const c = translations[pickLang({
+    id: "id",
+    en: "en",
+    "ms-MY": "id",
+    ja: "ja",
+    "zh-CN": "en",
+    ru: "en",
+  } satisfies Record<Language, keyof typeof translations>, language)];
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">

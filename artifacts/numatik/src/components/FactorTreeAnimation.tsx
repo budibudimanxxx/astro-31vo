@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
+import { pickLang } from "@/lib/pickLang";
 
 interface Node {
   id: number;
@@ -63,7 +64,13 @@ function FactorTree({ tree, step, primeLabel }: { tree: TreeConfig; step: number
       <p className="text-xs font-semibold" style={{ color: tree.color }}>
         {tree.label}
       </p>
-      <svg viewBox="0 0 310 210" width="100%" style={{ maxWidth: 280 }}>
+      <svg
+        role="img"
+        aria-label={`${tree.label}: ${tree.result}`}
+        viewBox="0 0 310 210"
+        width="100%"
+        style={{ maxWidth: 280 }}
+      >
         {tree.edges.map((edge, i) => {
           const from = getNode(edge.from);
           const to = getNode(edge.to);
@@ -227,7 +234,58 @@ export default function FactorTreeAnimation() {
     },
   };
 
-  const c = translations[language];
+  const localizedContent = {
+    id: {},
+    en: {},
+    ja: {},
+    "ms-MY": {
+      title: "🌳 Animasi Pepohon Faktor",
+      start: "▶ Mula",
+      reset: "↺ Tetapkan semula",
+      steps: ["Tunjukkan punca", "Pisahkan kepada dua", "Cari faktor perdana"],
+      tree12Label: "Pepohon Faktor 12",
+      tree18Label: "Pepohon Faktor 18",
+      primeLabel: "★ Perdana",
+      legendPrime: "Nombor kuning",
+      legendPrimeDesc: "= nombor perdana (tidak dapat dibahagi lagi)",
+      legendLCM: "GSTK",
+      legendLCMDesc: "= kuasa tertinggi →",
+      legendGCD: "FSTB",
+      legendGCDDesc: "= kuasa terendah (faktor sepunya) →",
+    },
+    "zh-CN": {
+      title: "🌳 因数树动画",
+      start: "▶ 开始",
+      reset: "↺ 重置",
+      steps: ["显示根节点", "分成两个因数", "找出质因数"],
+      tree12Label: "12的因数树",
+      tree18Label: "18的因数树",
+      primeLabel: "★ 质数",
+      legendPrime: "黄色数字",
+      legendPrimeDesc: "= 质数（不能再分解）",
+      legendLCM: "最小公倍数",
+      legendLCMDesc: "= 最高次幂 →",
+      legendGCD: "最大公因数",
+      legendGCDDesc: "= 最低次幂（公因数）→",
+    },
+    ru: {
+      title: "🌳 Анимация дерева множителей",
+      start: "▶ Начать",
+      reset: "↺ Сбросить",
+      steps: ["Показать корень", "Разделить на два", "Найти простые множители"],
+      tree12Label: "Дерево множителей числа 12",
+      tree18Label: "Дерево множителей числа 18",
+      primeLabel: "★ Простое число",
+      legendPrime: "Жёлтые числа",
+      legendPrimeDesc: "= простые числа (дальше не делятся)",
+      legendLCM: "НОК",
+      legendLCMDesc: "= наибольшая степень →",
+      legendGCD: "НОД",
+      legendGCDDesc: "= наименьшая степень (общие множители) →",
+    },
+  } satisfies Record<Language, Partial<typeof translations.id>>;
+
+  const c = { ...pickLang(translations, language), ...localizedContent[language] };
 
   const tree12: TreeConfig = {
     label: c.tree12Label,

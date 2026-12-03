@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { normalizeLanguage, pickLang } from "@/lib/pickLang";
+import type { Language } from "@/contexts/LanguageContext";
 import Starfield from "@/components/Starfield";
 import PageNavigation from "@/components/PageNavigation";
 import { BookOpen } from "lucide-react";
 import { playPopSound } from "@/hooks/useAudio";
-
-type Lang = "id" | "en" | "ja";
 
 interface Question {
   number: number;
@@ -13,7 +13,7 @@ interface Question {
   type: string;
 }
 
-export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
+export const QUESTIONS_BY_LANG: Record<Language, Question[]> = {
   id: [
     { number: 1,  type: "essay", content: `a. Tulislah bilangan-bilangan kelipatan 6 dan kelipatan 8 yang kurang dari 60!\nb. Tentukan kelipatan persekutuan dari 6 dan 8!\nc. Berapakah KPK dari 6 dan 8?` },
     { number: 2,  type: "essay", content: `a. Tulislah bilangan-bilangan kelipatan 3, 6, dan 9 yang kurang dari 50!\nb. Tentukan kelipatan persekutuan dari 3, 6, dan 9!\nc. Berapakah KPK dari 3, 6, dan 9?` },
@@ -38,6 +38,18 @@ export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
     { number: 9,  type: "essay", content: `There are 72 salted eggs, 54 chicken eggs, and 90 duck eggs that will be placed into several containers. If each container holds the same number of each type of egg, how many containers at most are needed?` },
     { number: 10, type: "essay", content: `The social service committee provides 120 notebooks and 80 pencils. If the books and pencils are to be distributed equally to underprivileged children, what is the maximum number of children who can receive the aid package?` },
   ],
+  "ms-MY": [
+    { number: 1, type: "essay", content: `a. Tuliskan gandaan 6 dan gandaan 8 yang kurang daripada 60!\nb. Tentukan gandaan sepunya bagi 6 dan 8!\nc. Berapakah GSTK bagi 6 dan 8?` },
+    { number: 2, type: "essay", content: `a. Tuliskan gandaan 3, 6 dan 9 yang kurang daripada 50!\nb. Tentukan gandaan sepunya bagi 3, 6 dan 9!\nc. Berapakah GSTK bagi 3, 6 dan 9?` },
+    { number: 3, type: "essay", content: `a. Tuliskan faktor bagi 42 dan 56!\nb. Tentukan faktor sepunya bagi 42 dan 56!\nc. Berapakah FSTB bagi 42 dan 56?` },
+    { number: 4, type: "essay", content: `a. Tuliskan faktor bagi 40, 60 dan 100!\nb. Tentukan faktor sepunya bagi 40, 60 dan 100!\nc. Berapakah FSTB bagi 40, 60 dan 100?` },
+    { number: 5, type: "essay", content: `Tentukan GSTK bagi pasangan nombor berikut!\na. 18 dan 45\nb. 20 dan 50\nc. 28, 42 dan 70` },
+    { number: 6, type: "essay", content: `Tentukan FSTB bagi pasangan nombor berikut!\na. 48 dan 72\nb. 90 dan 120\nc. 36, 54 dan 90` },
+    { number: 7, type: "essay", content: `Sebuah kedai lampu hiasan mempunyai tiga jenis lampu. Lampu merah menyala setiap 20 minit, lampu kuning setiap 30 minit dan lampu hijau setiap 40 minit. Jika ketiga-tiga lampu menyala serentak pada pukul 19.00, pada pukul berapakah lampu-lampu itu akan menyala serentak lagi?` },
+    { number: 8, type: "essay", content: `Pengawal keselamatan A bertugas setiap 3 hari, pengawal B setiap 4 hari dan pengawal C setiap 5 hari. Jika mereka bertugas bersama pada 1 Mei, bilakah mereka akan bertugas bersama lagi?` },
+    { number: 9, type: "essay", content: `Terdapat 72 biji telur masin, 54 biji telur ayam dan 90 biji telur itik untuk dimasukkan ke dalam beberapa bekas. Jika setiap bekas mengandungi bilangan yang sama bagi setiap jenis telur, berapakah bilangan bekas maksimum yang diperlukan?` },
+    { number: 10, type: "essay", content: `Jawatankuasa khidmat masyarakat menyediakan 120 buah buku tulis dan 80 batang pensel. Jika buku dan pensel itu hendak dibahagikan sama rata kepada kanak-kanak yang memerlukan, berapakah bilangan maksimum kanak-kanak yang boleh menerima pakej bantuan itu?` },
+  ],
   ja: [
     { number: 1,  type: "essay", content: `a. 60より小さい6の倍数と8の倍数を書きなさい！\nb. 6と8の公倍数を求めなさい！\nc. 6と8の最小公倍数（LCM）はいくつですか？` },
     { number: 2,  type: "essay", content: `a. 50より小さい3、6、9の倍数を書きなさい！\nb. 3、6、9の公倍数を求めなさい！\nc. 3、6、9の最小公倍数（LCM）はいくつですか？` },
@@ -50,13 +62,37 @@ export const QUESTIONS_BY_LANG: Record<Lang, Question[]> = {
     { number: 9,  type: "essay", content: `塩卵72個、鶏卵54個、アヒル卵90個をいくつかの容器に入れます。各容器に各種類の卵を同じ数だけ入れる場合、必要な容器の最大数は何個ですか？` },
     { number: 10, type: "essay", content: `社会奉仕委員会がノート120冊と鉛筆80本を用意しました。これらを恵まれない子どもたちに均等に配る場合、支援パッケージを受け取れる最大人数は何人ですか？` },
   ],
+  "zh-CN": [
+    { number: 1, type: "essay", content: `a. 写出小于60的6的倍数和8的倍数！\nb. 找出6和8的公倍数！\nc. 6和8的最小公倍数是多少？` },
+    { number: 2, type: "essay", content: `a. 写出小于50的3、6和9的倍数！\nb. 找出3、6和9的公倍数！\nc. 3、6和9的最小公倍数是多少？` },
+    { number: 3, type: "essay", content: `a. 写出42和56的因数！\nb. 找出42和56的公因数！\nc. 42和56的最大公因数是多少？` },
+    { number: 4, type: "essay", content: `a. 写出40、60和100的因数！\nb. 找出40、60和100的公因数！\nc. 40、60和100的最大公因数是多少？` },
+    { number: 5, type: "essay", content: `求下列各组数的最小公倍数！\na. 18和45\nb. 20和50\nc. 28、42和70` },
+    { number: 6, type: "essay", content: `求下列各组数的最大公因数！\na. 48和72\nb. 90和120\nc. 36、54和90` },
+    { number: 7, type: "essay", content: `一家装饰灯店有三种灯。红灯每20分钟亮一次，黄灯每30分钟亮一次，绿灯每40分钟亮一次。如果三盏灯在19:00同时亮起，它们下一次同时亮起是几点？` },
+    { number: 8, type: "essay", content: `保安A每3天值班一次，保安B每4天值班一次，保安C每5天值班一次。如果他们在5月1日同时值班，下一次同时值班是几月几日？` },
+    { number: 9, type: "essay", content: `有72个咸鸭蛋、54个鸡蛋和90个鸭蛋，要装进若干个容器。如果每个容器中每种蛋的数量都相同，最多可以使用多少个容器？` },
+    { number: 10, type: "essay", content: `社会服务委员会准备了120本练习本和80支铅笔。如果要把它们平均分给有需要的儿童，最多可以帮助多少名儿童？` },
+  ],
+  ru: [
+    { number: 1, type: "essay", content: `a. Запишите числа, кратные 6 и 8 и меньшие 60!\nb. Найдите общие кратные 6 и 8!\nc. Чему равно наименьшее общее кратное (НОК) 6 и 8?` },
+    { number: 2, type: "essay", content: `a. Запишите числа, кратные 3, 6 и 9 и меньшие 50!\nb. Найдите общие кратные 3, 6 и 9!\nc. Чему равно наименьшее общее кратное (НОК) 3, 6 и 9?` },
+    { number: 3, type: "essay", content: `a. Запишите делители чисел 42 и 56!\nb. Найдите общие делители 42 и 56!\nc. Чему равен наибольший общий делитель (НОД) 42 и 56?` },
+    { number: 4, type: "essay", content: `a. Запишите делители чисел 40, 60 и 100!\nb. Найдите общие делители 40, 60 и 100!\nc. Чему равен наибольший общий делитель (НОД) 40, 60 и 100?` },
+    { number: 5, type: "essay", content: `Найдите НОК следующих наборов чисел!\na. 18 и 45\nb. 20 и 50\nc. 28, 42 и 70` },
+    { number: 6, type: "essay", content: `Найдите НОД следующих наборов чисел!\na. 48 и 72\nb. 90 и 120\nc. 36, 54 и 90` },
+    { number: 7, type: "essay", content: `В магазине декоративного освещения есть три вида ламп. Красная лампа загорается каждые 20 минут, жёлтая — каждые 30 минут, а зелёная — каждые 40 минут. Если все три лампы загорелись одновременно в 19:00, когда они загорятся вместе в следующий раз?` },
+    { number: 8, type: "essay", content: `Охранник A дежурит каждые 3 дня, охранник B — каждые 4 дня, а охранник C — каждые 5 дней. Если 1 мая они дежурили вместе, когда они снова будут дежурить одновременно?` },
+    { number: 9, type: "essay", content: `Есть 72 солёных яйца, 54 куриных яйца и 90 утиных яиц, которые нужно разложить по нескольким контейнерам. Если в каждом контейнере должно быть одинаковое количество яиц каждого вида, какое наибольшее число контейнеров можно использовать?` },
+    { number: 10, type: "essay", content: `Комитет социальной помощи подготовил 120 тетрадей и 80 карандашей. Если раздать их поровну нуждающимся детям, какое наибольшее число детей сможет получить набор помощи?` },
+  ],
 };
 
 const KPKFPBPage = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-  const lang = (["id", "en", "ja"].includes(i18n.language) ? i18n.language : "en") as Lang;
-  const questions = QUESTIONS_BY_LANG[lang];
+  const language = normalizeLanguage(i18n.resolvedLanguage) ?? "id";
+  const questions = pickLang(QUESTIONS_BY_LANG, language);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center gradient-space overflow-hidden">

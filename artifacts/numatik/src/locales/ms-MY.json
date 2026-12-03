@@ -590,11 +590,22 @@
     }
   },
   "practice": {
+    "title": "TUGASAN - LATIHAN KENDIRI",
+    "selectTopic": "Pilih topik untuk memulakan latihan",
+    "openButton": "BUKA",
+    "backToPractice": "Kembali ke Latihan Kendiri",
     "breadcrumb": "Latihan Kendiri",
     "suffixSoal": "Soalan",
     "enrichmentNote": "📝 Nota Pengayaan",
     "backToGrade7": "← Kembali ke semua topik",
     "grade7Label": "Tingkatan 1",
+    "bilanganBulat": {
+      "pageSubtitle": "Tingkatan 1 · Integer · Latihan Kendiri",
+      "backTo": "← Kembali ke Integer",
+      "pageTitles": {
+        "kpkFpb": "GSTK DAN FSTB"
+      }
+    },
     "aljabar": {
       "pengertianUnsur": {
         "titleLine1": "KONSEP DAN UNSUR-UNSUR",
